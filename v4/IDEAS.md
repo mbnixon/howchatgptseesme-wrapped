@@ -26,7 +26,7 @@ The viewer turns [the fictional reply](examples/kitchen.json) into a little exhi
 1. Take the [open prompt](prompts/open.txt). Replace the topic and the creative directions. Keep the boundaries on personal material, quoted instructions, and outside actions.
 2. Decide what counts as one card. A scene, a favourite object, a change, or a small decision can all work. One example is enough. Allow an empty quiz if it adds nothing.
 3. Keep the output instructions intact for Simon Cards. Use the **open** theme. Your new prompt can be shared as readable text without changing the app or installing anything.
-4. Test on a made-up example, a single example, and a correction. Make sure the AI can say it lacks context. Ask whether a stranger could identify someone from a proposed highlight.
+4. Test on a made-up example, a single example, and a correction. Make sure the AI can say it lacks context. Check that each caption makes sense on its own and that a stranger could not identify anyone from the details.
 5. If the idea needs more than a card, try it in chat first. Keep any new permissions or code out of a community prompt. Changes to the viewer belong in a separate, visible project change.
 
 ### Pitch an idea

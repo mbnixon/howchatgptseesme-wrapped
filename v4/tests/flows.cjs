@@ -75,8 +75,17 @@ const scripts = [...read('Simon-Cards-v4.html').matchAll(/<script>([\s\S]*?)<\/s
 assert.equal(scripts.length, 1);
 vm.runInContext(scripts[0][1], ctx, {timeout:3000, filename:'Simon-Cards-v4.html'});
 ctx.paintIcon = () => {};
-ctx.paint = ({canvas}, data) => painted.push([canvas.height, structuredClone(data)]);
-ctx.ReelEncoder = {async export({draw}) { draw(0); draw(17); return {type:'video/mp4'}; }};
+const pages = [], durations = [];
+ctx.paint = ({canvas}, data, time, page) => {
+  painted.push([canvas.height, structuredClone(data)]);
+  if (canvas.height === 1350) pages.push(page);
+};
+ctx.ReelEncoder = {async export({draw, duration}) {
+  durations.push(duration);
+  draw(0);
+  draw(duration - 0.1);
+  return {type:'video/mp4'};
+}};
 
 function button(label) {
   const found = body.querySelectorAll('button').filter(b =>
@@ -151,7 +160,10 @@ function paste() {
   assert.equal(box.value, '');
   data.title = 'Unshared collection';
   data.cards[0].story = 'Unshared story';
+  data.cards[0].detail = 'Unshared detail';
   data.cards[1].title = 'Unshared card';
+  data.cards[1].caption = 'Unshared caption';
+  data.share = {title:'Unshared title', closing:'Unshared conclusion'};
   data.quiz[0].reveal = 'Unshared answer';
   box.value = JSON.stringify(data);
   tap(/^Check & open cards/);
@@ -172,21 +184,31 @@ async function exportsTest() {
   tap(/Unshared card/); // Explicitly remove the second highlight.
   tap(/^Edit wording/);
   const entries = view.querySelectorAll('input');
-  assert.deepEqual(entries.slice(1,3).map(n => n.value), ['Exhibit 01','The flying recipe']);
+  assert.deepEqual(entries.map(n => n.value), ['My collection','Exhibit 01','The flying recipe','']);
+  assert.equal(field().value, JSON.parse(read('examples/kitchen.json')).cards[0].caption);
+  const caption = 'I hung the page above the flour.';
+  field().value = caption;
   ['My favourite fix','One','A recipe on a hanger','Try it!'].forEach((s,i) => entries[i].value = s);
   tap(/^Preview my card/);
   const visible = {wrapped:false, title:'My favourite fix', rows:[
-    {date:'One', text:'A recipe on a hanger', icon:'book'}
+    {date:'One', text:'A recipe on a hanger', icon:'book',caption}
   ], end:'Try it!'};
   assert.deepEqual(painted, [[1350, visible]]);
   assert.doesNotMatch(view.querySelector('canvas')['aria-label'], /Unshared/);
-  for (const name of ['Save PNG', 'Make reel']) {
+  assert.ok(view.querySelector('canvas')['aria-label'].includes(caption));
+  assert.ok(field().disabled && field().readOnly);
+  for (const name of ['Save PNG', 'Make reel', 'Select post text']) {
     assert.ok(button(name).disabled);
     button(name).click();
   }
   assert.equal(downloads.length, 0);
   assert.equal(painted.length, 1);
   view.querySelector('input').click();
+  tap('Select post text');
+  assert.ok(field().selected && !field().disabled);
+  assert.equal(field().value, [
+    visible.title, 'One · A recipe on a hanger\n' + caption, visible.end, 'Simon Cards · r/howChatGPTseesme'
+  ].join('\n\n'));
   tap('Save PNG');
   await tap('Make reel');
   assert.deepEqual(painted.slice(1), [[1920,visible],[1920,visible]]);
@@ -196,7 +218,9 @@ async function exportsTest() {
   assert.equal(view.querySelector('a'), undefined);
   assert.deepEqual(revoked, ['blob:preview']);
   assert.ok(button('Save PNG').disabled);
+  assert.ok(button('Select post text').disabled && field().disabled);
   tap('Edit the wording');
+  assert.equal(field().value, caption);
   tap(/^Preview my card/);
   assert.ok(button('Make reel').disabled);
   reset();
@@ -221,7 +245,7 @@ async function julyOnly() {
   inputs[2].value = 'Moon pocket';
   tap(/^Preview my card/);
   const selected = {wrapped:true, title:'My year in moments', rows:[
-    {date:'July', text:'Moon pocket', icon:'sun'}
+    {date:'July', text:'Moon pocket', icon:'sun',caption:JSON.parse(read('examples/stitches.json')).cards[1].caption}
   ], end:''};
   assert.deepEqual(painted.at(-1), [1350,selected]);
   view.querySelector('input').click();
@@ -230,10 +254,83 @@ async function julyOnly() {
   reset();
 }
 
+function openAll(data) {
+  tap('I have my card text');
+  field().value = JSON.stringify(data);
+  tap(/^Check & open cards/);
+  tap('Choose highlights');
+  tap('Choose all');
+  tap(/^Edit wording/);
+}
+
+async function sixCards(long) {
+  const data = JSON.parse(read('examples/stitches.json'));
+  data.share = {title:'Six keepsakes',closing:'A year in six objects.'};
+  data.cards = Array.from({length:6}, (_, i) => ({
+    ...data.cards[i%3], label:'Part ' + (i+1), title:'Object ' + (i+1),
+    caption:'I made keepsake ' + (i+1) + '.' + (long ? ' More words'.repeat(10) : '')
+  }));
+  openAll(data);
+  const entries = view.querySelectorAll('input');
+  assert.equal(entries[0].value, data.share.title);
+  assert.equal(entries.at(-1).value, data.share.closing);
+  assert.deepEqual(view.querySelectorAll('textarea').map(el => el.value), data.cards.map(c => c.caption));
+  const count = long ? 3 : 2;
+  const perPage = 6 / count;
+  tap(/^Preview my card/);
+  const canvases = view.querySelectorAll('canvas');
+  assert.equal(canvases.length, count);
+  assert.deepEqual(pages.slice(-count), canvases.map((_,i) => i));
+  const selected = {wrapped:true,title:data.share.title,end:data.share.closing,
+    rows:data.cards.map(c => ({date:c.label,text:c.title,icon:c.icon,caption:c.caption}))};
+  for (const entry of painted.slice(-count)) assert.deepEqual(entry,[1350,selected]);
+  canvases.forEach((canvas,i) => {
+    const label = canvas['aria-label'];
+    assert.ok(label.includes(data.share.title));
+    assert.equal(label.includes(data.share.closing), i === count-1);
+    data.cards.forEach((card,k) => assert.equal(label.includes(card.caption), Math.floor(k/perPage) === i));
+    assert.ok(button('Save PNG ' + (i+1)).disabled);
+  });
+  view.querySelector('input').click();
+  canvases.forEach((_,i) => tap('Save PNG ' + (i+1)));
+  assert.deepEqual(downloads.slice(-count), canvases.map((_,i) => 'Simon-Card-' + (i+1) + '.png'));
+  tap('Select post text');
+  assert.ok(field().selected);
+  assert.equal(field().value, [data.share.title, ...data.cards.map(c => c.label + ' · ' + c.title + '\n' + c.caption),
+    data.share.closing, 'This Is Me · 2026 · r/howChatGPTseesme'].join('\n\n'));
+  await tap('Make reel');
+  assert.deepEqual(painted.slice(-2), [[1920,selected],[1920,selected]]);
+  assert.equal(durations.at(-1), ctx.reelSeconds(selected));
+  reset();
+}
+
+function legacy() {
+  const data = JSON.parse(read('examples/kitchen.json'));
+  delete data.share;
+  for (const c of data.cards) {
+    delete c.caption;
+    c.story = 'Unshared story';
+    c.detail = 'Unshared detail';
+  }
+  openAll(data);
+  assert.deepEqual(view.querySelectorAll('textarea').map(el => el.value), ['','','']);
+  field().value = 'I added this line myself.';
+  tap(/^Preview my card/);
+  assert.deepEqual(painted.at(-1)[1].rows.map(r => r.caption), ['I added this line myself.','','']);
+  assert.doesNotMatch(JSON.stringify(painted.at(-1)), /Unshared/);
+  assert.doesNotMatch(field().value, /Unshared/);
+  assert.ok(field().value.includes('I added this line myself.'));
+  reset();
+}
+
 setImmediate(async () => {
   demos();
   paste();
   await exportsTest();
   await julyOnly();
-  console.log('Passed demos, quizzes, reflection, paste, selection, export consent, and reset.');
+  await sixCards(false);
+  await sixCards(true);
+  assert.ok(durations.at(-1) > durations.at(-2));
+  legacy();
+  console.log('Passed demos, quizzes, reflection, subset privacy, carousel, reel, post, consent, reset, and legacy input.');
 });

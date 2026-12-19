@@ -4,27 +4,34 @@
   "title": "The Museum of Small Fixes",
   "scope": "The kitchen collection · Three fictional exhibits",
   "intro": "Admission is free. Please follow the trail of flour to three household objects that found new jobs in your kitchen.",
+  "share": {
+    "title": "The Museum of Small Fixes",
+    "closing": "So far my museum fits in one kitchen. Admission is free."
+  },
   "cards": [
     {
       "label": "Exhibit 01",
       "title": "The flying recipe",
       "icon": "book",
       "story": "Flour kept covering your recipe. You clipped the page to a trouser hanger and hung it from a cupboard knob.",
-      "detail": "The recipe moved up one floor."
+      "detail": "The recipe moved up one floor.",
+      "caption": "I clipped my recipe to a trouser hanger. It hangs from a cupboard knob, high above the flour."
     },
     {
       "label": "Exhibit 02",
       "title": "The end of the drawer hunt",
       "icon": "door",
       "story": "You got tired of hunting for measuring spoons. Now they stand in a mug beside the mixing bowls.",
-      "detail": "One glance tells you where the spoons are."
+      "detail": "One glance tells you where the spoons are.",
+      "caption": "I moved my measuring spoons into a mug beside the bowls. No more digging through the drawer."
     },
     {
       "label": "Exhibit 03",
       "title": "A parking spot for one",
       "icon": "seat",
       "story": "You set a saucer beside the bowl for your sticky spoon and named it Spoon Parking.",
-      "detail": "The museum’s smallest exhibit came with its own name."
+      "detail": "The museum’s smallest exhibit came with its own name.",
+      "caption": "I gave my sticky spoon a saucer of its own beside the bowl. Naturally, I named it Spoon Parking."
     }
   ],
   "quiz": [

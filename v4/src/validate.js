@@ -46,11 +46,13 @@
     if (stack.length) invalid();
   }
 
-  function fields(obj, names, where) {
+  const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  function fields(obj, names, where, optional = []) {
     if (obj === null || typeof obj !== 'object' || Array.isArray(obj) ||
-        Object.keys(obj).length !== names.length ||
-        !names.every(key => Object.prototype.hasOwnProperty.call(obj, key))) {
-      fail(`${where} must contain exactly these fields — ${names.join(', ')}.`);
+        !names.every(key => has(obj, key)) ||
+        Object.keys(obj).some(key => !names.includes(key) && !optional.includes(key))) {
+      const extra = optional.length ? ` Optional — ${optional.join(', ')}.` : '';
+      fail(`${where} needs these fields — ${names.join(', ')}.${extra} Remove other fields.`);
     }
   }
 
@@ -86,12 +88,14 @@
 
   function card(c, index) {
     const name = `Card ${index + 1}`;
-    fields(c, ['label', 'title', 'icon', 'story', 'detail'], name);
+    fields(c, ['label', 'title', 'icon', 'story', 'detail'], name, ['caption']);
     if (!icons.includes(c.icon)) fail(`${name} needs a supported icon — ${icons.join(', ')}.`);
     c.label = line(c.label, 18, name + ' label');
     c.title = line(c.title, 52, name + ' title');
     c.story = line(c.story, 400, name + ' story');
     c.detail = line(c.detail, 180, name + ' detail');
+    // Older decks have no suggested caption. Never substitute the private story.
+    if (has(c, 'caption')) c.caption = line(c.caption, 140, name + ' caption');
   }
 
   function round(q, index) {
@@ -119,7 +123,7 @@
     checkStructure(raw);
     let data;
     try { data = JSON.parse(raw); } catch { invalid(); }
-    fields(data, ['format', 'theme', 'title', 'scope', 'intro', 'cards', 'quiz'], 'The deck');
+    fields(data, ['format', 'theme', 'title', 'scope', 'intro', 'cards', 'quiz'], 'The deck', ['share']);
     if (data.format !== 'simon-1') fail('Use the simon-1 format.');
     if (!['wrapped-2026', 'open'].includes(data.theme)) fail('Use the wrapped-2026 or open theme.');
     data.title = line(data.title, 64, 'Title');
@@ -129,6 +133,11 @@
     list(data.quiz, 0, 5, 'Quiz');
     data.cards.forEach(card);
     data.quiz.forEach(round);
+    if (has(data, 'share')) {
+      fields(data.share, ['title', 'closing'], 'The suggested cover');
+      data.share.title = line(data.share.title, 52, 'Cover title');
+      data.share.closing = line(data.share.closing, 88, 'Closing line');
+    }
     return data;
   }
 

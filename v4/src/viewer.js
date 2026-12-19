@@ -77,7 +77,7 @@
   }
   function start() {
     page('Community collection  /  01', 'Simon Cards');
-    info('See your year in cards, play a quiz with your AI’s guesses, and choose what makes the cover.');
+    info('See your year in cards, play a quiz with your AI’s guesses, and turn your highlights into pictures, a post, and a reel.');
     button('Play a fictional Wrapped  →', () => load(examples.stitches, 'demo'), 'go');
     button('Make my own cards', choose);
     button('I have my card text', paste, 'quiet');
@@ -220,48 +220,62 @@
     info('You can revisit your cards here. Clearing the viewer won’t erase your clipboard, chat, or anything you saved.');
     button('Back to my cards', overview, 'go');
   }
-  // Export only a new, intentionally small object. No intros, details, chat,
-  // answers, or hidden source text are handed to the canvas drawing code.
+  // Only selected labels, headlines, icons and separately proposed public
+  // captions reach the editor. The private deck is never sent to a painter.
   function selectHighlights() {
-    page('Share card  /  01', 'Pick up to three', overview);
-    info('Choose which titles to start with. Next you can rewrite every line. The stories and quiz stay out of the export.');
-    const tiles = deck.cards.map((c,i) => {
-      const tileButton = tile(c, () => {
-        if (marked.has(i)) marked.delete(i);
-        else if (marked.size < 3) marked.add(i);
-        else return;
-        edit = null;
-        sync();
-      }, i, marked.has(i));
-      return tileButton;
-    });
+    page('Share card  /  01', 'Choose your moments', overview);
+    info('Pick up to six. Each gets a headline and room for a short story. You can edit every line before saving. Changing the selection resets your edits.');
+    const tiles = deck.cards.map((c,i) => tile(c, () => {
+      if (marked.has(i)) marked.delete(i);
+      else marked.add(i);
+      edit = null;
+      sync();
+    }, i, marked.has(i)));
+    const next = button('Edit wording  →', captions, 'go');
+    const all = button('Choose all', () => {
+      if (marked.size === deck.cards.length) marked.clear();
+      else deck.cards.forEach((_,i) => marked.add(i));
+      edit = null;
+      sync();
+    }, 'quiet');
     function sync() {
       next.disabled = !marked.size;
       next.textContent = marked.size ? 'Edit wording · ' + marked.size + ' selected  →' : 'Select a highlight first';
-      tiles.forEach((tileButton,i) => {
+      all.textContent = marked.size === deck.cards.length ? 'Deselect all' : 'Choose all';
+      tiles.forEach((b,i) => {
         const chosen = marked.has(i);
-        tileButton.setAttribute('aria-pressed', String(chosen));
-        tileButton.querySelector('i').textContent = chosen ? '✓' : '+';
-        tileButton.disabled = marked.size === 3 && !chosen;
+        b.setAttribute('aria-pressed', String(chosen));
+        b.querySelector('i').textContent = chosen ? '✓' : '+';
       });
     }
-    const next = button('Edit the wording  →', captions, 'go');
     sync();
     button('Keep it private', privateEnd, 'quiet');
   }
   function captions() {
     page('Share card  /  02', 'Make the words yours', selectHighlights);
-    info('Remove identifying details. These lines, the matching illustrations, and community branding will appear in the picture and reel.');
     const wrapped = deck.theme === 'wrapped-2026';
-    const beginning = field('text','Title · up to 38 characters',edit?.title ?? (wrapped ? 'My year in moments' : 'My collection'));
-    const rows = deck.cards.filter((_,i) => marked.has(i)).map((c,i) => {
+    const full = marked.size === deck.cards.length;
+    // A deck-wide title or conclusion can give away a deselected event.
+    const suggested = full ? deck.share : null;
+    const chosen = deck.cards.filter((_,i) => marked.has(i));
+    info('Read each suggested line and remove anything personal. Erase a caption for a headline-only highlight.');
+    if (chosen.some(c => !c.caption)) {
+      info(wrapped
+        ? 'Some cards have no public caption. Add one here, or send the new Wrapped prompt in your original chat with “Update my Simon Cards”.'
+        : 'Some cards have no public caption. You can add a short story below each headline.', 'note');
+    }
+    const beginning = field('text','Title · up to 52 characters',edit?.title ?? suggested?.title ?? (wrapped ? 'My year in moments' : 'My collection'));
+    const rows = chosen.map((c,i) => {
       const r = edit?.rows[i];
       element('h2', 'Highlight ' + (i + 1));
-      const date = field('text','Label · up to 11 characters',r?.date ?? c.label);
-      const text = field('text','Headline · up to 35 characters',r?.text ?? c.title);
-      return {date,text,icon:c.icon};
+      const date = field('text','Label · up to 18 characters',r?.date ?? c.label);
+      const text = field('text','Headline · up to 52 characters',r?.text ?? c.title);
+      const caption = field('textarea','The story · optional, up to 140 characters',r?.caption ?? c.caption ?? '');
+      caption.className = 'story';
+      caption.placeholder = 'What happened? Which detail would you tell a friend?';
+      return {date,text,caption,icon:c.icon};
     });
-    const end = field('text','Closing line · optional, up to 40 characters',edit?.end ?? '');
+    const end = field('text','Closing line · optional, up to 88 characters',edit?.end ?? suggested?.closing ?? '');
     const msg = alertBox();
     function checked(input,limit,name) {
       try { return SimonData.text(input.value,limit); }
@@ -272,17 +286,19 @@
       }
     }
     button('Preview my card  →', () => {
-      const data = {wrapped, title:checked(beginning,38,'Title'),rows:[],end:''};
+      const data = {wrapped, title:checked(beginning,52,'Title'),rows:[],end:''};
       if (!data.title) return;
       for (const [index,row] of rows.entries()) {
-        const date = checked(row.date,11,'Label ' + (index + 1));
+        const date = checked(row.date,18,'Label ' + (index + 1));
         if (!date) return;
-        const text = checked(row.text,35,'Headline ' + (index + 1));
+        const text = checked(row.text,52,'Headline ' + (index + 1));
         if (!text) return;
-        data.rows.push({date,text,icon:row.icon});
+        const caption = row.caption.value.trim() ? checked(row.caption,140,'Story ' + (index + 1)) : '';
+        if (caption === null) return;
+        data.rows.push({date,text,icon:row.icon,caption});
       }
       if (end.value.trim()) {
-        data.end = checked(end,40,'Closing line');
+        data.end = checked(end,88,'Closing line');
         if (!data.end) return;
       }
       edit = data;
@@ -290,37 +306,58 @@
     }, 'go');
     button('Change highlights', selectHighlights, 'quiet');
   }
+  function postText(data) {
+    const lines = data.rows.map(r => r.date + ' · ' + r.text + (r.caption ? '\n' + r.caption : ''));
+    return [data.title, ...lines, data.end, (data.wrapped ? 'This Is Me · 2026' : 'Simon Cards') +
+      ' · r/howChatGPTseesme'].filter(Boolean).join('\n\n');
+  }
   function preview(data) {
     page('Share card  /  03', 'Check every line', captions);
-    info('Only the words and artwork in this picture go into your files. The silent reel shows each highlight, then the whole card.', 'small');
-    const canvas = element('canvas');
-    canvas.id = 'poster';
-    canvas.width = 1080;
-    canvas.height = 1350;
-    canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-label',[data.title,...data.rows.map(r => r.date + ' ' + r.text),data.end].join('. '));
-    paint(canvas.getContext('2d'),data);
+    const pages = sharePages(data);
+    const duration = reelSeconds(data);
+    const format = pages.length === 1 ? 'One share card' : pages.length + ' pictures for a carousel';
+    info(format + ', a ready-to-copy post, and a silent ' + duration + '-second reel. All three use these words.', 'small');
+    const canvases = pages.map((rows,i) => {
+      if (pages.length>1) element('h2','Picture ' + (i+1) + ' of ' + pages.length);
+      const canvas = element('canvas',null,'poster');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label',[data.title,...rows.flatMap(r => [r.date,r.text,r.caption]),
+        i === pages.length-1 ? data.end : ''].filter(Boolean).join('. '));
+      paint(canvas.getContext('2d'),data,null,i);
+      return canvas;
+    });
     button('Edit the wording', captions, 'quiet');
     const consent = element('label',null,'confirm');
     const tick = element('input',null,'',consent);
     tick.type = 'checkbox';
     tick.autocomplete = 'off';
-    element('span','I’ve checked this preview and want to enable saving.','',consent);
-    const actions = element('div',null,'actions');
-    const png = button('Save PNG', () => {
+    element('span','I’ve checked the wording and want to enable saving.','',consent);
+    const actions = element('div',null,'saveSet');
+    const saves = canvases.map((canvas,i) => button(canvases.length === 1 ? 'Save PNG' : 'Save PNG ' + (i+1), () => {
       if (!tick.checked) return;
       const a = document.createElement('a');
-      a.download = 'Simon-Card.png';
+      a.download = canvases.length === 1 ? 'Simon-Card.png' : 'Simon-Card-' + (i+1) + '.png';
       a.href = canvas.toDataURL('image/png');
       document.body.appendChild(a);
       a.click();
       a.remove();
-    }, 'go', actions);
+    }, 'go', actions));
     const reel = button('Make reel', render, 'go', actions);
     const status = element('p','','small');
     status.setAttribute('role','status');
     const player = element('div');
-    const enable = () => { png.disabled = !tick.checked; reel.disabled = !tick.checked; };
+    const post = field('textarea','Post text · use Copy on your device',postText(data));
+    post.readOnly = true;
+    const selectPost = button('Select post text', () => {
+      if (!tick.checked) return;
+      post.focus();
+      post.select();
+    });
+    const enable = () => {
+      for (const b of [...saves,reel,selectPost,post]) b.disabled = !tick.checked;
+    };
     tick.addEventListener('change', () => {
       enable();
       if (!tick.checked) cancel();
@@ -351,7 +388,7 @@
       const ctx = film.getContext('2d',{alpha:false});
       try {
         const blob = await ReelEncoder.export({
-          canvas:film, draw:t => paint(ctx,data,t), signal:job.signal,
+          canvas:film, duration, draw:t => paint(ctx,data,t), signal:job.signal,
           onProgress:(p,label) => {
             if (!job.signal.aborted) status.textContent = label + ' · ' + Math.round(p*100) + '%';
           }
@@ -368,7 +405,7 @@
         const link = element('a','Save ' + ext.toUpperCase(),'download',player);
         link.download = 'Simon-Reel.' + ext;
         link.href = reelURL;
-        status.textContent = 'Your 18-second reel is ready. Watch it before you save.';
+        status.textContent = 'Your ' + duration + '-second reel is ready. Watch it before you save.';
       } catch {
         if (job.signal.aborted) return;
         player.replaceChildren();

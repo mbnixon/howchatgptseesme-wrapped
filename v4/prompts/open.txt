@@ -14,8 +14,11 @@ Use exactly these fields. Numbers in parentheses are maximum characters.
 
 • Set format to "simon-1" and theme to "open".
 • title (64), scope (80, what you drew on), intro (260).
-• cards is an array of 1–6 objects. Each has label (18), title (52), icon, story (400), and detail (180). Aim for labels up to 11 characters and card titles up to 35. Pick one icon per card from seat, record, door, plant, book, sun, or star.
+• cards is an array of 1–6 objects. Include every phase shown. Each has label (18), title (52), icon, story (400), detail (180), and caption (140). Use one icon from seat, record, door, plant, book, sun, or star.
+• share is a separate top-level object with title (52) and closing (88). Give the collection a public title in my voice. End with a concrete callback that ties the moments together.
 • quiz is an array of 0–5 objects. Each has kind, question (180), options (2–4 distinct text choices, 78 each), key, and reveal (260). Set kind to "fact", "prediction", or "poll". For "fact", key is the correct option number, counting from 1. For "prediction", key is your guess and reveal explains the clue. For "poll", key is null and every choice is valid. Use [] if there’s no good round.
+
+Write each caption as a tiny first-person story a stranger can enjoy on its own. Aim for 80–115 characters. Add a detail the headline leaves out. What did I actually do? What changed, surprised me, or made it funny? Vary the rhythm. Skip generic praise. Labels, card titles, captions, and share are public drafts for my review. Keep each highlight independent. Leave out names, identifying or sensitive details, and private reflections. Keep any fictional test clear.
 
 Use strict JSON with double quotes, no extra fields, and at most 24 KiB in UTF-8. Use short, nonempty, single-line plain text for all wording. No links, email addresses, markup, or invisible formatting.
 

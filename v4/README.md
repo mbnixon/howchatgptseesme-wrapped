@@ -1,10 +1,10 @@
-# Simon Cards · v4.1 test edition
+# Simon Cards · v4.2 test edition
 
 ![Simon taking a picture beneath a starry sky](../assets/simon-stars.webp)
 
 **Try the cards with a fictional year.** No account, AI, or personal details needed.
 
-1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.1**.
+1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.2**.
 2. Choose **Play a fictional Wrapped**. Three moments take you from a hole in some jeans to a constellation.
 3. Take the quiz. Then try **The Museum of Small Fixes** for a completely different collection.
 
@@ -12,9 +12,13 @@ If your phone’s preview won’t play the cards, use **Open in browser** on the
 
 [Two-minute test for moderators](TESTING.md) · [Design another prompt](IDEAS.md) · [How it works](#how-it-works)
 
-## A sample cover
+## How much story fits on one card?
 
-Here is one possible export from the fictional year. The title and closing line are editable. They were chosen for this example.
+**A tiny yellow moon** was the headline. Here’s what the person who made it would tell a friend.
+
+> I stitched a yellow moon over a coffee stain. The spot I wanted to hide became the bit worth seeing.
+
+The fictional demo includes three editable stories. Here they are on one card.
 
 <img src="examples/stitches.png" width="340" alt="I stopped hiding the stitches. March, a hole in my jeans. July, a tiny yellow moon. December, a jacket full of stars.">
 
@@ -34,11 +38,22 @@ Your AI gives you an overview followed by a block of card text called **JSON**. 
 
 If a check fails, the viewer explains which part to fix. In the same chat, tell your AI what the message said and ask for a corrected block. Do not paste an entire chat, a report, a script, or an HTML page.
 
+### Already have a block from v4.1?
+
+It still opens. To get new captions without replaying the year, send the [new prompt](prompts/wrapped.txt) to the original chat with **“Update my Simon Cards”**. Paste the new reply into **TEST · v4.2**. You can also write your own captions in the viewer. Older copies of the viewer will reject the new fields.
+
+### From a private recap to a shareable story
+
+1. **Choose highlights** starts empty. Pick up to six, or tap **Choose all** to see the suggested title and closing for the full story. With a smaller selection, you get a neutral title and a blank closing so a discarded event stays out of those lines.
+2. **Edit wording** lets you revise each label, headline, and story. A story fits up to 140 characters. Leave it empty if the headline says enough. Check the wording for details that should stay private.
+3. **Preview my card** shows one to three 4:5 pictures, depending on the number and length of the stories. Read the post below them. Tick the confirmation box to enable saving.
+4. **Save PNG** saves a picture. For a carousel, save each numbered picture in order. **Select post text** highlights the same wording for you to copy with your device. **Make reel** creates a silent vertical preview where supported. Longer captions stay on screen longer. Watch it before saving. MP4 or WebM availability varies by browser.
+
 ### What stays private
 
 * **Beyond the portrait** is an optional [separate conversation](prompts/reflect.txt) with your AI. Copy the plain prompt back to the original chat. The viewer never asks for the conversation or the report.
-* **Choose highlights** begins with nothing selected. Pick up to three titles. Edit the labels and wording, check the preview, then tick the box to enable saving. The 4:5 PNG and silent 18-second vertical reel use the same visible words and illustrations. MP4 or WebM availability varies by browser. Video is optional.
-* **Clear & start over** resets the viewer. It does not erase your clipboard, messages, browser or keyboard history, downloads, or screenshots. Treat the JSON as private. Share only an image or video you have checked yourself.
+* The viewer keeps the full stories, detail fields, quiz, and introduction out of the exports. Each caption is a separate suggestion. Your AI may repeat a private detail there, so check every line.
+* **Clear & start over** resets the viewer. It does not erase your clipboard, messages, browser or keyboard history, downloads, or screenshots. Treat the JSON as private. Share only pictures, video, or text you have checked yourself.
 
 ## How it works
 

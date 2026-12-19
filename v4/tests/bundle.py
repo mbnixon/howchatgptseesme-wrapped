@@ -67,6 +67,9 @@ for pattern in (r'\b(fetch|eval|import|Function|open|postMessage|sendBeacon)\s*\
     assert not re.search(pattern, js), pattern
 for name in ['wrapped', 'open', 'kitchen', 'reflect']:
     text = (ROOT / 'prompts' / (name + '.txt')).read_text(encoding='utf-8')
-    assert len(text) < 3600 and not re.search(r'https?://|<[^>]+>|[\u200b-\u200f\u202a-\u202e\u2060-\u206f]', text)
+    assert len(text) < 4400 and not re.search(r'https?://|<[^>]+>|[\u200b-\u200f\u202a-\u202e\u2060-\u206f]', text)
+    if name != 'reflect':
+        assert 'caption (140)' in text and 'share is a separate top-level object' in text
+        assert 'closing (88)' in text and 'first-person' in text
     assert json.dumps(text, ensure_ascii=False) in js
 print('Bundle and policy match. Only the two local pictures are embedded. Prompt copies match.')

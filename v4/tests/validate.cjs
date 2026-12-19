@@ -55,6 +55,47 @@ assert.equal(text('🎵'.repeat(38), 38).length, 76);
 assert.throws(() => text('🎵'.repeat(39), 38));
 assert.throws(() => text('', 12));
 
+// The new suggestions are optional and independent. A deck with no suggestions
+// must stay that way, even if its private fields contain perfectly valid text.
+const share = {title:'My little garden', closing:'I can tell mint from basil now.'};
+assert.deepEqual(parse(change(d => { d.share = share; })), {...sample, share});
+const mixed = parse(change(d => {
+  d.cards.push({...d.cards[0], caption:'  I planted mint.  '});
+}));
+assert.deepEqual(mixed.cards[0], sample.cards[0]);
+assert.equal(mixed.cards[1].caption, 'I planted mint.');
+assert.ok(!Object.hasOwn(mixed, 'share'));
+for (const example of [require('../examples/stitches.json'), require('../examples/kitchen.json')]) {
+  assert.deepEqual(parse(JSON.stringify(example)), example);
+  assert.ok(example.share && example.cards.every(c => c.caption));
+}
+
+for (const [field, max] of [['caption',140], ['title',52], ['closing',88]]) {
+  const withText = value => change(d => {
+    if (field === 'caption') d.cards[0].caption = value;
+    else d.share = {...share, [field]:value};
+  });
+  for (const n of [1, max]) {
+    const valid = '🌙'.repeat(n);
+    const result = parse(withText(valid));
+    assert.equal(field === 'caption' ? result.cards[0].caption : result.share[field], valid);
+  }
+  for (const bad of ['🌙'.repeat(max+1), '', ' ', null, false, 1, [], {}, 'two\nlines',
+    'private-canary\u202e', '<i>private-canary</i>', 'https://example.org']) {
+    reject(withText(bad));
+  }
+}
+for (const bad of [null, [], {}, 'private-canary', {title:'No closer'}, {closing:'No title'},
+  {...share, extra:'private-canary'}, {...share, caption:'Here'}]) {
+  reject(change(d => { d.share = bad; }));
+}
+reject(change(d => { d.caption = 'Here'; }));
+reject(change(d => { d.cards[0].share = share; }));
+reject(change(d => { d.cards[0].caption = 'Here'; d.cards[0].extra = 'private-canary'; }));
+reject(change(d => { d.quiz[0].caption = 'Here'; }));
+reject(json.replace('"label"', '"caption":"A","caption":"B","label"'));
+reject(json.replace('{', '{"share":{"title":"A","closing":"B","closing":"C"},'));
+
 for (const raw of [
   null, 3, {}, '', '{', '[]', 'null', 'true', '"private-canary"', '1',
   'private-canary ' + json, json + ' extra', '```json\n' + json + '\n```',

@@ -1,6 +1,34 @@
 function paintIcon(ctx,name,x,y,size,t=0){yearPrint(ctx,null,t, String(name||'star'),x,y,size)}
-function paint(ctx,data,t=null){yearPrint(ctx,data,t)}
-function yearPrint(g,data,t,name,X,Y,S){
+// Each page has breathing room for a short story. Balance the last pair of
+// pages, rather than leaving an isolated last row on a six-card collection.
+function sharePages(data) {
+  const rows = data.rows;
+  const room = rows.some(r => [...(r.caption || '')].length > 120 || [...r.text].length > 38) ? 2 : 3;
+  const pages = [];
+  let offset = 0;
+  while (offset < rows.length) {
+    const left = rows.length - offset;
+    const count = Math.ceil(left / Math.ceil(left / room));
+    pages.push(rows.slice(offset, offset + count));
+    offset += count;
+  }
+  return pages;
+}
+function reelPlan(data) {
+  const length = value => [...(value || '')].length;
+  const opening = Math.max(3, Math.ceil(length(data.title) / 15));
+  let now = opening;
+  const beats = data.rows.map(row => {
+    const start = now;
+    const letters = length(row.text) + length(row.caption) + length(row.date);
+    now += Math.max(4, Math.ceil(letters / 17) + 1);
+    return {start, end:now};
+  });
+  return {opening, beats, end:now, total:now + Math.max(4, Math.ceil(length(data.end) / 15) + 1)};
+}
+function reelSeconds(data) { return reelPlan(data).total; }
+function paint(ctx,data,t=null,page=0){yearPrint(ctx,data,t,null,0,0,0,page)}
+function yearPrint(g,data,t,name,X,Y,S,page=0){
 const pi=Math.PI,TAU=2*pi,{sin,cos}=Math,ink='#141330',dark='#0B0A22',cream='#FFF2DA',mint='#57E3BB',lilac='#B89CFF',amber='#FFB14C',line='#514D6D',colors=[mint,lilac,amber]
 function group(x,y,scale,rot,fn,alpha=1){g.save();g.globalAlpha*=alpha;g.translate(x,y);g.scale(scale,scale);g.rotate(rot);fn();g.restore()}
 function paint(p,f,s,l){if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=l;g.stroke(p)}}
@@ -65,29 +93,57 @@ g.save()
 try{
 g.lineCap=g.lineJoin='round'
 if(name)return icon(name,X,Y,S,t)
-const movie=t!=null,H=movie?1920:1350,rows=data.rows.slice(0,3),m=rows.length,k=movie?t:3
+const movie=t!=null,H=movie?1920:1350,rows=data.rows,m=rows.length,k=movie?t:3
 g.setTransform(g.canvas.width/1080,0,0,g.canvas.height/H,0,0)
 g.globalAlpha=1;g.textBaseline='middle'
 rect(0,0,1080,H,ink)
 function font(n,f){g.font=(f==1?'italic ':f==2?'bold ':'bold ')+n+'px '+(f==2?'Arial,sans-serif':'Georgia,serif')}
 function text(a,x,y,n,c=cream,f=0,align='left',w=940){font(n,f);g.textAlign=align;g.fillStyle=c;g.fillText(a,x,y,w)}
-function title(a,x,y,w,n,c,center=false){
-a=String(a).trim().replace(/\s+/g,' ')
-if(!a)return
-font(n,0);let width=s=>g.measureText(s).width
-let ls=[a],best=width(a)
-if(best>w){
-let cuts=Array.from(a).map((v,i)=>v==' '?i:0).filter(Boolean)
-let chars=Array.from(a)
-if(!cuts.length)cuts=[Math.ceil(chars.length/2)]
-for(let j of cuts){
-let parts=[chars.slice(0,j).join(''),chars.slice(j).join('').trim()]
-let b=Math.max(...parts.map(width))
-if(b<best){ls=parts;best=b}}
-if(best>w*1.8&&chars.length>16){let p=Math.ceil(chars.length/2);ls=[chars.slice(0,p).join(''),chars.slice(p).join('')];best=Math.max(...ls.map(width))}
+
+// Wrap by measured width, preferring words and then graphemes. Keep every
+// character visible, including unbroken labels and scripts without spaces.
+function block(raw,w,h,max,style,leading=1.14) {
+ const value=String(raw||'').trim().replace(/\s+/g,' ');
+ if (!value) return {height:0, draw(){}};
+ const words=value.split(' ');
+ function set(n) {
+   g.font=(style==='display'?'bold ':style==='quote'?'italic ':'')+n+'px '+
+     (style==='body'?'Arial,sans-serif':'Georgia,serif');
+ }
+ function wrap(n) {
+   set(n);
+   const lines=[];
+   let line='';
+   for (const word of words) {
+     const trial=line?line+' '+word:word;
+     if (g.measureText(trial).width<=w) { line=trial; continue; }
+     if (line) { lines.push(line); line=''; }
+     if (g.measureText(word).width<=w) { line=word;continue; }
+     const chars=typeof Intl.Segmenter==='function'
+       ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(word), v=>v.segment)
+       : Array.from(word);
+     for (const c of chars) {
+       if (line && g.measureText(line+c).width>w) { lines.push(line);line=''; }
+       line+=c;
+     }
+   }
+   if (line) lines.push(line);
+   return lines;
+ }
+ let n=max, lines=wrap(n);
+ while(n>10 && lines.length*n*leading>h) { n-=1; lines=wrap(n); }
+ const height=lines.length*n*leading;
+ return {height, draw(x,y,c,center=false,alt=null) {
+   set(n);g.textAlign=center?'center':'left';
+   lines.forEach((l,i)=>{
+     g.fillStyle=(alt && i>0)?alt:c;
+     g.fillText(l,x,y+n*leading*(i+.5),w);
+   });
+ }};
 }
-let z=Math.min(n,n*w/best)
-ls.forEach((v,j)=>text(v,x,y+(j-.5*(ls.length-1))*z*1.05,z,j?c:cream,j,center?'center':'left',w))}
+function middle(b,x,y,c,center=false,alt=null) {
+ b.draw(x,y-b.height/2,c,center,alt);
+}
 function brand(y){
 const sky=document.getElementById('sky'),sim=document.getElementById('mascot')
 if(sky&&sky.naturalWidth){g.save();g.beginPath();g.moveTo(686,y+65);g.lineTo(765,y-65);g.lineTo(1080,y-65);g.lineTo(1080,y+65);g.clip();g.drawImage(sky,687,y-67,393,393*sky.naturalHeight/sky.naturalWidth);g.restore()}
@@ -97,35 +153,93 @@ const ease=q=>1-(1-Math.min(1,Math.max(0,q)))**3
 function orbit(y,z){
 group(540,y,1,-.2,()=>{for(let j=0;j<3;j++){let a=z*.49+j*2.09,b=467-j*34,c=338-j*29
 ell(0,0,b,c,null,line,2);star(b*cos(a),c*sin(a),18+j*6,colors[j],-a*.45)}})}
-function overview(y){
-brand(y+100)
-title(data.title,66,y+317,936,120,mint)
-const step=795/m
-rows.forEach((r,i)=>{
-let a=y+455+step*i,b=a+step*.5,sz=Math.min(353,step-8)
-rect(64,a,952,2,line)
-icon(r.icon,220,b,sz,k+i*.22)
-text(r.date,413,b-82,33,colors[i],2,'left',405);star(955,b-82,18,colors[i],k*.26)
-title(r.text,410,b+24,590,68,colors[i])
-})
-rect(64,y+1250,952,2,line)
-if(data.end)text(data.end,540,y+1296,40,cream,1,'center',922)}
-if(!movie||t>=15)overview(movie?213:0)
-else{
-brand(264)
-if(t<3){
-orbit(845,t)
-group(0,66*(1-ease(t/.88)),1,0,()=>title(data.title,540,835,819,143,mint,true))
-rows.forEach((r,i)=>{let a=ease((t-.36-.13*i)/.72)
-if(a)icon(r.icon,540+(i-(m-1)/2)*308,1420,292*a,t+1)})}
-else{
-let d=12/m,i=Math.floor((t-3)/d),a=(t-3)-i*d,r=rows[i],z=ease(a/.67)
-text(r.date,540,465,51,colors[i],2,'center',830);orbit(877,a)
-icon(r.icon,540,894+95*(1-z),720*(.74+.26*z+.024*sin(a*2)),a)
-title(r.text,540,1412+55*(1-z),876,119,colors[i],true)
-for(let j=0;j<m;j++){let x=485+139*(j-(m-1)/2);rect(x,1625,110,7,line,3)
-if(j<=i)rect(x,1625,j<i?110:110*a/d,7,colors[j],3)}
-}}
-if(movie)for(let i=0;i<=m;i++){let u=t-3-i*12/m
-if(Math.abs(u)<.4)for(let j=0;j<2;j++)group(-1110+3200*(u+.32-.047*j)/.54,0,1,.13,()=>rect(-805,-570,1570,3000,j?colors[i%3]:cream))}
+
+function poster() {
+ const pages=sharePages(data), items=pages[page], n=items.length;
+ const last=page===pages.length-1;
+ brand(92);
+ const head=block(data.title,950,175,88,'display',1.02);
+ middle(head,65,265,cream,false,mint);
+ const top=378, bottom=last&&data.end?1193:1252, step=(bottom-top)/n;
+ const start=rows.indexOf(items[0]);
+ items.forEach((r,i)=>{
+   const y=top+step*i, c=colors[(start+i)%3];
+   rect(60,y,960,2,line);
+   const label=r.date;
+   if(n===1) {
+     const header=block(r.text,930,168,76,'display',1.06);
+     const copy=block(r.caption,909,256,49,'body',1.21);
+     const picture=Math.min(390,step-160-header.height-copy.height);
+     const gap=copy.height?24:0;
+     const a=y+(step-picture-83-header.height-gap-copy.height)/2;
+     icon(r.icon,540,a+picture/2,picture,k);
+     text(label,540,a+picture+43,37,c,2,'center',904);
+     header.draw(540,a+picture+83,cream,true);
+     copy.draw(540,a+picture+83+header.height+gap,'#eeeafa',true);
+     return;
+   }
+   const large=n===2;
+   const x=large?316:270, w=1014-x;
+   const header=block(r.text,w,large?119:86,large?56:46,'display',1.06);
+   const free=step-header.height-91;
+   const copy=block(r.caption,w,free,large?39:35,'body',1.17);
+   const total=49+header.height+(copy.height?12:0)+copy.height;
+   const a=y+(step-total)/2;
+   icon(r.icon,large?172:151,y+step/2,large?219:166,k+i*.4);
+   text(label,x,a+16,30,c,2,'left',w-94);
+   star(987,a+16,13,c,.22*k);
+   header.draw(x,a+45,cream);
+   copy.draw(x,a+45+header.height+12,'#e4e3f7');
+ });
+ rect(60,bottom,960,2,line);
+ if (last&&data.end) {
+   const closing=block(data.end, pages.length>1?786:950,121,44,'quote',1.13);
+   middle(closing,pages.length>1?60:540,1270,mint,pages.length===1);
+ } else {
+   text(last?'✦':'More moments  →',60,1298,32,mint,2);
+ }
+ if (pages.length>1) text((page+1)+' / '+pages.length,1015,last&&data.end?1270:1298,32,cream,2,'right',128);
+}
+function movieFrame() {
+ const plan=reelPlan(data);
+ brand(235);
+ if(t < plan.opening || t >= plan.end) {
+   const intro=t<plan.opening, local=intro?t:t-plan.end;
+   const words=intro||!data.end?data.title:data.end;
+   const b=block(words,831,605,intro?128:99,intro?'display':'quote',1.1);
+   orbit(853,local);
+   group(0,43*(1-ease(local/.66)),1,0,()=>middle(b,540,854,cream,true,mint));
+   const gap=Math.min(294,874/m);
+   rows.forEach((r,i)=>{
+     const scale=ease((local-.06*i)/.55);
+     if(scale)icon(r.icon,540+(i-(m-1)/2)*gap,1395,gap*.89*scale,local+i);
+   });
+ } else {
+   const i=plan.beats.findIndex(beat=>t<beat.end);
+   const beat=plan.beats[i], age=t-beat.start, r=rows[i], c=colors[i%3];
+   const z=ease(age/.6);
+   text(r.date,540,402,47,c,2,'center',830);
+   const header=block(r.text,868,240,94,'display',1.08);
+   const copy=block(r.caption,857,404,55,'body',1.19);
+   const size=Math.min(651,1020-header.height-copy.height);
+   const start=450+(1130-size-header.height-copy.height-94)/2;
+   const centre=start+size*.5;
+   group(540,centre,size/805,0,()=>orbit(0,age));
+   icon(r.icon,540,centre+37*(1-z),size*(.79+.19*z+.02*sin(age*2)),age);
+   header.draw(540,start+size+54+20*(1-z),cream,true);
+   copy.draw(540,start+size+header.height+90,'#eeeafa',true);
+   const w=840/m;
+   rows.forEach((_,j)=>{
+     const x=120+j*w;
+     rect(x,1610,w-12,7,line,3);
+     if(j<=i)rect(x,1610,j<i?w-12:(w-12)*age/(beat.end-beat.start),7,colors[j%3],3);
+   });
+ }
+ for(const [i,time] of [...plan.beats.map(b=>b.start),plan.end].entries()) {
+   const u=t-time;
+   if(Math.abs(u)<.33)for(let j=0;j<2;j++)
+     group(-1200+3350*(u+.24-.036*j)/.49,0,1,.12,()=>rect(-780,-570,1560,3000,j?colors[i%3]:cream));
+ }
+}
+if(movie) movieFrame(); else poster();
 }finally{g.restore()}}

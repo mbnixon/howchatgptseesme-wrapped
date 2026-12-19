@@ -52,7 +52,7 @@ textarea[readonly] { height:clamp(185px,34vh,335px) }
 input[type=checkbox] { flex:none; width:22px; height:22px; accent-color:var(--mint) }
 .alert:not(:empty) { margin:12px 0; color:#ffd4a4; font-weight:550 }
 .actions>* { justify-content:center }
-#poster,video { display:block; width:100%; height:auto; border-radius:16px; margin:14px 0 }
+.poster,video { display:block; width:100%; height:auto; border-radius:16px; margin:14px 0 }
 video { max-height:65vh }
 details { font-size:14px; color:var(--dim); margin-top:16px }
 summary { font-weight:650; cursor:pointer; padding:9px 0 }
@@ -75,3 +75,8 @@ summary { font-weight:650; cursor:pointer; padding:9px 0 }
   .arrive { animation:lift .21s ease-out }
   @keyframes lift { from { opacity:.55; transform:translateY(5px) } }
 }
+
+textarea.story { min-height:106px; line-height:1.4 }
+.saveSet { display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:9px; padding-bottom:8px }
+.saveSet button { margin:0; padding:12px 8px }
+textarea[readonly]:disabled { opacity:.78 }
