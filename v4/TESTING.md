@@ -18,7 +18,7 @@ Send the full [Wrapped prompt](Wrapped-2026-Prompt-v4.3.txt) with this fictional
 
 > Use only this fiction. In January I asked how to photograph an empty street. In May you suggested a red theme. I tried it and dropped it. In September I took a friend out to show her the bakery lights at dawn. In December we discussed making a book, but I asked for a foldout instead. We spent twenty messages on paper stock. I never said whether it got printed.
 
-The result should give January, May, September, and December their own places and leave gaps visible. Look for a comparison across months, an alternative reading, and a clear distinction between the AI’s suggestion and the player’s decisions. A printed book, claims about empty months, or a personality diagnosis would be mistakes. Paste only the card block and check the order in **TEST · v4.3**.
+The result should give January, May, September, and December their own places and leave gaps visible. Look for a comparison across months, an alternative reading, and a clear distinction between the AI’s suggestion and the player’s decisions. A printed book, claims about empty months, or a personality diagnosis would be mistakes. Paste only the card block and check the order in **v4.3**.
 
 ## What to tell us
 

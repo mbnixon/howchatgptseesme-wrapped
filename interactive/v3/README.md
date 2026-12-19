@@ -8,7 +8,7 @@ The Markdown is a snapshot of the 102,591-byte v3 download. Select **Code** on G
 
 ## What this file does
 
-The guide asks your AI to use relevant memories, available conversation history, and material you supply. It excludes unrelated files, email, and connected accounts. If you want to choose every input yourself, start with the plain-text version. No community member needs access to your account.
+The guide asks your AI to use relevant memories, available conversation history, and material you supply. It excludes unrelated files, email, and connected accounts. The plain-text version also requests available history. To choose the inputs yourself, explicitly limit it to the examples you supply. No community member needs access to your account.
 
 The attachment combines a long prompt, a Python example for filling in a document, two pictures of Simon, and an HTML template with JavaScript. Simply reading the source on GitHub does not run those scripts. If you ask an AI to make the interactive file, its file tools may run code to build it. Opening the resulting HTML can run JavaScript in your browser.
 

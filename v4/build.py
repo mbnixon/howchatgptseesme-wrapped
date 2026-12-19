@@ -54,7 +54,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = bundle()
     prompt = (ROOT / 'prompts/wrapped.txt').read_bytes()
-    if f'Simon Cards · {VERSION} ·'.encode() not in prompt or f'TEST · v{VERSION}'.encode() not in result:
+    if f'Simon Cards · {VERSION} ·'.encode() not in prompt or f'<span class="badge">v{VERSION}</span>'.encode() not in result:
         raise SystemExit('The prompt, viewer and download version must match.')
     for dest, body in [(DEST, result), (PROMPT, prompt), (ROOT / 'Simon-Cards-v4.html', result)]:
         if args.check:

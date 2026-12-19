@@ -44,7 +44,7 @@ sha256sum -c SHA256SUMS
 To regenerate the standalone HTML after editing a bundled input, run `python3 v4/build.py` before the checks, then update SHA256SUMS from the reviewed files. The build writes matching versioned prompt and viewer downloads. It keeps the original viewer link working. The build uses a fixed list of source files, two local pictures, four prompt texts, and two fictional examples. It embeds no timestamps, external libraries, or personal inputs. The HTML restricts scripts and styles to the hashes of those exact blocks and blocks external connections by policy. A person changing the HTML could change that policy too.
 
 4. Test both demos with the connection off in a browser. Check the user-facing steps, a correction, the preview, keyboard navigation, mobile screen width, and video support. Record the environment and any differences. Use fictional examples throughout.
-5. Distribute a link to the exact commit tested. Keep the test status visible until real-device results are available. A new change gets its own link and tests. Do not describe the moderators as security reviewers.
+5. Distribute a link to the exact commit tested. Identify the tested environments and flag device-dependent features, especially video export. A new change gets its own link and tests. Do not describe the moderators as security reviewers.
 
 ## What the automated checks cover
 

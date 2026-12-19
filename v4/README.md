@@ -1,12 +1,14 @@
-# Simon Cards · v4.3 test edition
+# Simon Cards · v4.3
 
 ![Simon taking a picture beneath a starry sky](../assets/simon-stars.webp)
 
 [Wrapped-2026-Prompt-v4.3.txt](Wrapped-2026-Prompt-v4.3.txt) · [Simon-Cards-v4.3.html](Simon-Cards-v4.3.html)
 
+**[Start on Companion Commons](https://companioncommons.org/howchatgptseesme/)** or use GitHub’s **Download raw file** button for each file above. Only the TXT prompt goes into chat. Open the saved HTML in your browser.
+
 **Try the cards with a fictional year.** No account, AI, or personal details needed.
 
-1. Open [Simon-Cards-v4.3.html](Simon-Cards-v4.3.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.3**.
+1. Open [Simon-Cards-v4.3.html](Simon-Cards-v4.3.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **v4.3**.
 2. Choose **Play a fictional Wrapped**. Three moments take you from a hole in some jeans to a constellation.
 3. Take the quiz. Then try **The Museum of Small Fixes** for a completely different collection.
 
@@ -46,7 +48,7 @@ If a check fails, the viewer explains which part to fix. In the same chat, tell 
 
 ### Used an earlier version?
 
-Older blocks still open. Send the [new prompt](Wrapped-2026-Prompt-v4.3.txt) in the original chat with **“Do my year month by month”** to rebuild the year. Use **“Find the missing months”** to recheck gaps. Both depend on what the AI can access. **“Update my Simon Cards”** keeps the current recap and only refreshes the card block. Look for **TEST · v4.3** in the downloaded viewer. Earlier copies accept at most six cards.
+Older blocks still open. Send the [new prompt](Wrapped-2026-Prompt-v4.3.txt) in the original chat with **“Do my year month by month”** to rebuild the year. Use **“Find the missing months”** to recheck gaps. Both depend on what the AI can access. **“Update my Simon Cards”** keeps the current recap and only refreshes the card block. Look for **v4.3** in the downloaded viewer. Earlier copies accept at most six cards.
 
 ### From a private recap to a shareable story
 

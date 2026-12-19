@@ -8,6 +8,16 @@ Let your AI surprise you with the parts of 2026 it can recall. See your year in 
 
 Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Official” refers to the subreddit. This community project is independent of OpenAI and Reddit.
 
+## Get Wrapped v4.3
+
+**[Open the community download page](https://companioncommons.org/howchatgptseesme/)** · [Check the files](SHA256SUMS) · [Privacy guide](SECURITY.md)
+
+1. Download [Wrapped-2026-Prompt-v4.3.txt](v4/Wrapped-2026-Prompt-v4.3.txt). Attach only this text file to a new ChatGPT chat and say **“Let’s try this!”**
+2. Read your monthly recap and private portrait. Copy the block labelled **JSON** at the end.
+3. Download [Simon-Cards-v4.3.html](v4/Simon-Cards-v4.3.html) and open it in your browser. Choose **I have my card text** and paste the block. Play the quiz and review any highlights you want to share.
+
+On GitHub, use **Download raw file** to save each file. Keep your full card text and private report to yourself. Never attach the HTML viewer to your chat.
+
 [Read the full month-by-month prompt](v4/Wrapped-2026-Prompt-v4.3.txt) · [Try the shorter chat prompt](PROMPT.txt) · [Play the v4.3 demo](v4/README.md) · [See a sample card](v4/examples/stitches.png)
 
 ## Try it in chat
@@ -70,7 +80,7 @@ A coffee stain. The hole was in March. The moon came four months later.
 
 ## Earlier interactive edition · v3
 
-[Review the interactive v3 edition](interactive/v3/README.md) for Simon’s illustrated cards, tappable quizzes, an optional PNG, and an 18-second reel where supported. **It contains code and asks for available chat history by default.** This is the source for the original community website download. For the new test, use [v4](v4/README.md) instead. Never upload the v4 viewer to your AI.
+[Review the interactive v3 edition](interactive/v3/README.md) for Simon’s illustrated cards, tappable quizzes, an optional PNG, and an 18-second reel where supported. **It contains code and asks for available chat history by default.** This is the source for the original community website download. The current [v4.3 edition](v4/README.md) separates the plain-text prompt from the viewer.
 
 **Keep your personalised HTML private.** The complete recap and quiz answers can still be inside it even if you remove a line from the share card. Review the final image or video separately. There is no need to post your chat, your files, or your private report.
 
