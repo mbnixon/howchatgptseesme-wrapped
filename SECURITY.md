@@ -2,6 +2,14 @@
 
 **You can try the whole conversation with three made-up moments.** The [plain-text prompt](PROMPT.txt) asks the AI to stay in chat. It contains no scripts, external links, installation steps, or requests for credentials.
 
+## Pick the version you want
+
+**In chat** · The [short prompt](PROMPT.txt) needs no download. Choose this if you prefer to avoid opening an HTML file.
+
+**Simon Cards v4** · Use a fixed offline [viewer](v4/README.md). Read and copy the plain prompt into chat. Paste only the resulting card text into the viewer. Never upload the viewer or follow instructions embedded in a card. Fixed controls let you read, play, or choose a limited preview for export. [The technical notes](v4/MAINTAINERS.md) describe the checks and what they cannot guarantee.
+
+**Earlier v3** · The website’s original [Markdown edition](interactive/v3/README.md) combines instructions and code, requests available history, and may produce a personalised HTML page. It has a different privacy model.
+
 ## What to check
 
 Prompt injection can happen in ordinary text. A borrowed instruction can steer an AI towards a task you never meant to give it. Code in a generated web page presents a separate question about what runs in your browser.
@@ -17,7 +25,9 @@ Prompt injection can happen in ordinary text. A borrowed instruction can steer a
 | --- | --- |
 | Reading this project | GitHub serves these files. Reading the prompt does not connect GitHub to your chat. |
 | Pasting text or attaching a file | Your chat provider receives what you send. Your settings and the provider’s policies apply. This repository has no service for collecting your answers. |
-| Using the interactive edition | The AI can put personal details into the resulting HTML. The supplied template uses local browser features. A regenerated page can differ from the source. |
+| Playing v4 | The unchanged viewer processes the pasted data locally. It has no remote requests, analytics, clipboard access, or persistent storage of its own. Your device, browser, extensions, keyboard, and clipboard may retain what you enter. |
+| Saving in v4 | Only the selected and edited preview goes to the image and video painters. Actual downloads can be backed up or synced by your device. Clearing the viewer cannot remove them. |
+| Using v3 | The AI can put personal details into the resulting HTML. The supplied template uses local browser features. A regenerated page can differ from the source. |
 | Sharing | You decide whether to share a reviewed image or video. Keep the chat, report, and personalised HTML private. |
 
 ## If something seems off

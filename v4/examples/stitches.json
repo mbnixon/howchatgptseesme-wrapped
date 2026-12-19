@@ -1,0 +1,46 @@
+{
+  "format": "simon-1",
+  "theme": "wrapped-2026",
+  "title": "I stopped hiding the stitches",
+  "scope": "March to December 2026 · Three fictional moments",
+  "intro": "In March you were asking how to do a repair. By December you were the one showing someone how.",
+  "cards": [
+    {
+      "label": "March",
+      "title": "A hole in my jeans",
+      "icon": "book",
+      "story": "You asked how to patch a hole in your jeans. A very practical place to start a story about the night sky.",
+      "detail": "The first stitch was still a question."
+    },
+    {
+      "label": "July",
+      "title": "A tiny yellow moon",
+      "icon": "sun",
+      "story": "You stitched a tiny yellow moon over a coffee stain.",
+      "detail": "The stain disappeared. The stitching was worth a second look."
+    },
+    {
+      "label": "December",
+      "title": "A jacket full of stars",
+      "icon": "star",
+      "story": "You taught a friend the stitch. Together you put a constellation on a jacket.",
+      "detail": "The best word in this part of the story might be “we”."
+    }
+  ],
+  "quiz": [
+    {
+      "kind": "fact",
+      "question": "What did the moon cover?",
+      "options": ["A hole in the jeans", "A coffee stain", "A missing button"],
+      "key": 2,
+      "reveal": "A coffee stain. The hole was in March. The moon came four months later."
+    },
+    {
+      "kind": "prediction",
+      "question": "Which detail would you put on the cover of your year?",
+      "options": ["The patch", "The moon", "The constellation"],
+      "key": 3,
+      "reveal": "I picked the constellation because that’s when a second pair of hands joined in."
+    }
+  ]
+}

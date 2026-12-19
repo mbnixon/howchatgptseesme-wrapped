@@ -1,0 +1,46 @@
+{
+  "format": "simon-1",
+  "theme": "open",
+  "title": "The Museum of Small Fixes",
+  "scope": "The kitchen collection · Three fictional exhibits",
+  "intro": "Admission is free. Please follow the trail of flour to three household objects that found new jobs in your kitchen.",
+  "cards": [
+    {
+      "label": "Exhibit 01",
+      "title": "The flying recipe",
+      "icon": "book",
+      "story": "Flour kept covering your recipe. You clipped the page to a trouser hanger and hung it from a cupboard knob.",
+      "detail": "The recipe moved up one floor."
+    },
+    {
+      "label": "Exhibit 02",
+      "title": "The end of the drawer hunt",
+      "icon": "door",
+      "story": "You got tired of hunting for measuring spoons. Now they stand in a mug beside the mixing bowls.",
+      "detail": "One glance tells you where the spoons are."
+    },
+    {
+      "label": "Exhibit 03",
+      "title": "A parking spot for one",
+      "icon": "seat",
+      "story": "You set a saucer beside the bowl for your sticky spoon and named it Spoon Parking.",
+      "detail": "The museum’s smallest exhibit came with its own name."
+    }
+  ],
+  "quiz": [
+    {
+      "kind": "fact",
+      "question": "What was holding the recipe up?",
+      "options": ["A trouser hanger", "A fridge magnet", "A music stand"],
+      "key": 1,
+      "reveal": "A trouser hanger. The clips held the recipe while the cupboard knob held the hanger."
+    },
+    {
+      "kind": "poll",
+      "question": "Which exhibit gets the museum’s one and only postcard?",
+      "options": ["The flying recipe", "The mug of measuring spoons", "Spoon Parking"],
+      "key": null,
+      "reveal": "The curator accepts your choice. The other two exhibits will have to settle for being useful."
+    }
+  ]
+}

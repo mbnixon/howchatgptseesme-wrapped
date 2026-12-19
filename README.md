@@ -8,6 +8,8 @@ Give your AI a few moments from 2026. See your year in cards, take turns guessin
 
 Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Official” refers to the subreddit. This community project is independent of OpenAI and Reddit.
 
+[Try the chat prompt](PROMPT.txt) · [Play the v4 demo](v4/README.md) · [See a sample card](v4/examples/stitches.png)
+
 ## Try it in chat
 
 **[Read and copy the plain-text prompt](PROMPT.txt)** · No install, account connection, code, or file upload required.
@@ -19,6 +21,14 @@ Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Of
 The prompt asks for only the moments you choose. If you want a wider view, add **“You can also use relevant 2026 chats you already remember. Tell me what you could actually draw on.”** Coverage varies. No complete chat export is needed.
 
 A prompt can guide the AI, but it cannot change your account’s memory, storage, or privacy settings. For a first try, use the fictional example below.
+
+## Simon Cards · v4 test edition
+
+**[Try the two fictional demos](v4/README.md)** · [Two-minute test](v4/TESTING.md) · [Build your own prompt](v4/IDEAS.md)
+
+Download [the blank viewer](v4/Simon-Cards-v4.html) once and open it in a browser. Play a year of visible mending or visit *The Museum of Small Fixes*. Both demos work offline. You can play without sending us a single detail about yourself.
+
+For your own cards, copy a **plain-text prompt** into chat, then paste the AI’s labelled card text back into the viewer. The code stays on your device. Select and review highlights before saving a PNG or optional silent reel. The [privacy guide](SECURITY.md) explains the limits.
 
 ## A fictional year to try
 
@@ -52,9 +62,9 @@ A coffee stain. The hole was in March. The moon came four months later.
 </details>
 </details>
 
-## Prefer the illustrated edition?
+## Earlier interactive edition · v3
 
-[Review the interactive v3 edition](interactive/v3/README.md) for Simon’s illustrated cards, tappable quizzes, an optional PNG, and an 18-second reel where supported. **It contains code and asks for available chat history by default.** The source is here so you can inspect the exact file offered on the community website. You can use the chat prompt above without it.
+[Review the interactive v3 edition](interactive/v3/README.md) for Simon’s illustrated cards, tappable quizzes, an optional PNG, and an 18-second reel where supported. **It contains code and asks for available chat history by default.** This is the source for the original community website download. For the new test, use [v4](v4/README.md) instead. Never upload the v4 viewer to your AI.
 
 **Keep your personalised HTML private.** The complete recap and quiz answers can still be inside it even if you remove a line from the share card. Review the final image or video separately. There is no need to post your chat, your files, or your private report.
 
