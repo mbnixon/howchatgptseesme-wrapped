@@ -80,3 +80,7 @@ textarea.story { min-height:106px; line-height:1.4 }
 .saveSet { display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:9px; padding-bottom:8px }
 .saveSet button { margin:0; padding:12px 8px }
 textarea[readonly]:disabled { opacity:.78 }
+.months { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 20px }
+.months button { justify-content:center; margin:0; min-height:44px; padding:6px; font-size:15px; color:var(--mint); background:#14333e; border-color:#438378; border-radius:12px }
+.months button:hover { border-color:var(--mint) }
+.months button:disabled { color:var(--dim); background:transparent; border:1px dashed var(--line); opacity:.75 }

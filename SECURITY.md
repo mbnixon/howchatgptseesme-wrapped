@@ -2,13 +2,13 @@
 
 **You can try the whole conversation with three made-up moments.** The [plain-text prompt](PROMPT.txt) asks the AI to stay in chat. It contains no scripts, external links, installation steps, or requests for credentials.
 
-**Your AI starts with its available history.** Both the chat-only and Simon Cards Wrapped prompts invite your AI to consider your whole 2026, including personal topics. They do not grant new access. To limit the recap, say what to exclude in the same message. For a demo without personal context, use the built-in fictional cards offline. Keep your own card text private.
+**Your AI starts with its available history.** Both the chat-only and Simon Cards Wrapped prompts invite your AI to consider your whole 2026, including personal topics. They ask for a month-by-month check of available chat history. The prompt cannot grant new access. Gaps in the calendar are expected when the chat has limited context. To limit the recap, say what to exclude in the same message. For a demo without personal context, use the built-in fictional cards offline. Keep your own card text private.
 
 ## Pick the version you want
 
 **In chat** · The [short prompt](PROMPT.txt) needs no download. Choose this if you prefer to avoid opening an HTML file.
 
-**Simon Cards v4.2** · Use a fixed offline [viewer](v4/README.md). Read and copy the plain prompt into chat. Paste only the resulting card text into the viewer. Never upload the viewer or follow instructions embedded in a card. Fixed controls let you read, play, or choose a limited preview for export. [The technical notes](v4/MAINTAINERS.md) describe the checks and what they cannot guarantee.
+**Simon Cards v4.3** · Use a fixed offline [viewer](v4/README.md). Read and copy the plain prompt into chat. Paste only the resulting card text into the viewer. Never upload the viewer or follow instructions embedded in a card. Fixed controls let you read, play, or choose a limited preview for export. [The technical notes](v4/MAINTAINERS.md) describe the checks and what they cannot guarantee.
 
 **Earlier v3** · The website’s original [Markdown edition](interactive/v3/README.md) combines instructions and code, requests available history, and may produce a personalised HTML page. It has a different privacy model.
 

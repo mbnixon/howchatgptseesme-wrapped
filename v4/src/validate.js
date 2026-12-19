@@ -129,7 +129,7 @@
     data.title = line(data.title, 64, 'Title');
     data.scope = line(data.scope, 80, 'Scope');
     data.intro = line(data.intro, 260, 'Introduction');
-    list(data.cards, 1, 6, 'Cards');
+    list(data.cards, 1, data.theme === 'wrapped-2026' ? 12 : 6, 'Cards');
     list(data.quiz, 0, 5, 'Quiz');
     data.cards.forEach(card);
     data.quiz.forEach(round);

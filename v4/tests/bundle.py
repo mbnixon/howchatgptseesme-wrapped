@@ -67,7 +67,14 @@ for pattern in (r'\b(fetch|eval|import|Function|open|postMessage|sendBeacon)\s*\
     assert not re.search(pattern, js), pattern
 for name in ['wrapped', 'open', 'kitchen', 'reflect']:
     text = (ROOT / 'prompts' / (name + '.txt')).read_text(encoding='utf-8')
-    assert len(text) < 4400 and not re.search(r'https?://|<[^>]+>|[\u200b-\u200f\u202a-\u202e\u2060-\u206f]', text)
+    limit = 26000 if name == 'wrapped' else 5200
+    assert len(text) < limit and not re.search(r'https?://|<[^>]+>|[\u200b-\u200f\u202a-\u202e\u2060-\u206f]', text)
+    if name == 'wrapped':
+        months = 'January February March April May June July August September October November December'.split()
+        assert all(month in text for month in months)
+        assert '1–12 objects' in text and '24 KiB' in text and 'v4.3' in text
+        assert 'Find the missing months' in text and '1,500–2,500' in text
+        assert text.index('SHOW ME MY YEAR') < text.index('BEYOND THE PROMPT') < text.index('A GAME FOR BOTH')
     if name != 'reflect':
         assert 'caption (140)' in text and 'share is a separate top-level object' in text
         assert 'closing (88)' in text and 'first-person' in text

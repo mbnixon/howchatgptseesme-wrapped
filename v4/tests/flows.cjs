@@ -105,6 +105,11 @@ const reset = () => tap('Clear & start over');
 function demos() {
   tap(/^Play a fictional Wrapped/);
   has('I stopped hiding the stitches');
+  assert.ok(button('Jan').disabled);
+  assert.equal(view.querySelector('nav').querySelectorAll('button').filter(b => !b.disabled).length, 3);
+  tap('Jul');
+  has('A tiny yellow moon');
+  tap('All cards');
   tap(/^Explore the cards/);
   has('A hole in my jeans');
   tap(/^Next card/);
@@ -126,6 +131,7 @@ function demos() {
   reset();
 
   tap(/The Museum of Small Fixes/);
+  assert.equal(view.querySelector('nav'), undefined);
   tap('Play the quiz');
   tap('Skip this round');
   tap(/Spoon Parking/);
@@ -263,32 +269,57 @@ function openAll(data) {
   tap(/^Edit wording/);
 }
 
-async function sixCards(long) {
+const months = 'January February March April May June July August September October November December'.split(' ');
+
+async function carousel(size, long, count, omit = []) {
   const data = JSON.parse(read('examples/stitches.json'));
-  data.share = {title:'Six keepsakes',closing:'A year in six objects.'};
-  data.cards = Array.from({length:6}, (_, i) => ({
-    ...data.cards[i%3], label:'Part ' + (i+1), title:'Object ' + (i+1),
+  const monthly = size === 12;
+  data.share = monthly ? {title:'My twelve keepsakes',closing:'An object for every month.'} :
+    {title:'Six keepsakes',closing:'A year in six objects.'};
+  data.cards = Array.from({length:size}, (_, i) => ({
+    ...data.cards[i%3], label:monthly ? months[i] : 'Part ' + (i+1), title:'Object ' + (i+1),
     caption:'I made keepsake ' + (i+1) + '.' + (long ? ' More words'.repeat(10) : '')
   }));
-  openAll(data);
+  tap('I have my card text');
+  field().value = JSON.stringify(data);
+  tap(/^Check & open cards/);
+  if (monthly) {
+    assert.equal(view.querySelector('nav').querySelectorAll('button').filter(b => !b.disabled).length, 12);
+    tap('Dec');
+    has('Object 12');
+    tap('All cards');
+    tap(/^Explore the cards/);
+    months.forEach((month, i) => {
+      has(month);
+      has(data.cards[i].title);
+      if (i < months.length - 1) tap(/^Next card/);
+    });
+    tap('All cards');
+  }
+  tap('Choose highlights');
+  tap('Choose all');
+  for (const month of omit) tap(new RegExp('^' + month));
+  tap(/^Edit wording/);
+  const cards = data.cards.filter(c => !omit.includes(c.label));
+  const title = omit.length ? 'My year in moments' : data.share.title;
+  const closing = omit.length ? '' : data.share.closing;
   const entries = view.querySelectorAll('input');
-  assert.equal(entries[0].value, data.share.title);
-  assert.equal(entries.at(-1).value, data.share.closing);
-  assert.deepEqual(view.querySelectorAll('textarea').map(el => el.value), data.cards.map(c => c.caption));
-  const count = long ? 3 : 2;
-  const perPage = 6 / count;
+  assert.equal(entries[0].value, title);
+  assert.equal(entries.at(-1).value, closing);
+  assert.deepEqual(view.querySelectorAll('textarea').map(el => el.value), cards.map(c => c.caption));
+  const perPage = cards.length / count;
   tap(/^Preview my card/);
   const canvases = view.querySelectorAll('canvas');
   assert.equal(canvases.length, count);
   assert.deepEqual(pages.slice(-count), canvases.map((_,i) => i));
-  const selected = {wrapped:true,title:data.share.title,end:data.share.closing,
-    rows:data.cards.map(c => ({date:c.label,text:c.title,icon:c.icon,caption:c.caption}))};
+  const selected = {wrapped:true,title,end:closing,
+    rows:cards.map(c => ({date:c.label,text:c.title,icon:c.icon,caption:c.caption}))};
   for (const entry of painted.slice(-count)) assert.deepEqual(entry,[1350,selected]);
   canvases.forEach((canvas,i) => {
     const label = canvas['aria-label'];
-    assert.ok(label.includes(data.share.title));
-    assert.equal(label.includes(data.share.closing), i === count-1);
-    data.cards.forEach((card,k) => assert.equal(label.includes(card.caption), Math.floor(k/perPage) === i));
+    assert.ok(label.includes(title));
+    if (closing) assert.equal(label.includes(closing), i === count-1);
+    cards.forEach((card,k) => assert.equal(label.includes(card.caption), Math.floor(k/perPage) === i));
     assert.ok(button('Save PNG ' + (i+1)).disabled);
   });
   view.querySelector('input').click();
@@ -296,11 +327,13 @@ async function sixCards(long) {
   assert.deepEqual(downloads.slice(-count), canvases.map((_,i) => 'Simon-Card-' + (i+1) + '.png'));
   tap('Select post text');
   assert.ok(field().selected);
-  assert.equal(field().value, [data.share.title, ...data.cards.map(c => c.label + ' · ' + c.title + '\n' + c.caption),
-    data.share.closing, 'This Is Me · 2026 · r/howChatGPTseesme'].join('\n\n'));
+  assert.equal(field().value, [title, ...cards.map(c => c.label + ' · ' + c.title + '\n' + c.caption),
+    closing, 'This Is Me · 2026 · r/howChatGPTseesme'].filter(Boolean).join('\n\n'));
   await tap('Make reel');
   assert.deepEqual(painted.slice(-2), [[1920,selected],[1920,selected]]);
   assert.equal(durations.at(-1), ctx.reelSeconds(selected));
+  assert.equal(ctx.reelPlan(selected).beats.length, cards.length);
+  assert.ok(durations.at(-1) * 24 <= 7200);
   reset();
 }
 
@@ -328,9 +361,13 @@ setImmediate(async () => {
   paste();
   await exportsTest();
   await julyOnly();
-  await sixCards(false);
-  await sixCards(true);
+  await carousel(6, false, 2);
+  await carousel(6, true, 3);
+  assert.ok(durations.at(-1) > durations.at(-2));
+  await carousel(12, true, 5, ['April', 'December']);
+  await carousel(12, false, 4);
+  await carousel(12, true, 6);
   assert.ok(durations.at(-1) > durations.at(-2));
   legacy();
-  console.log('Passed demos, quizzes, reflection, subset privacy, carousel, reel, post, consent, reset, and legacy input.');
+  console.log('Passed demos, quizzes, reflection, subset privacy, monthly cards, carousel, reel, post, consent, reset, and legacy input.');
 });

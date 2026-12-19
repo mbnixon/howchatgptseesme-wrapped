@@ -51,6 +51,18 @@ assert.equal(parse(change(d => {
   d.cards = Array(6).fill(d.cards[0]);
   d.quiz = Array(5).fill(q);
 })).quiz[4].key, 4);
+// Early, partial, and complete years use the same fields and size ceiling.
+for (const n of [1, 6, 7, 11, 12]) {
+  const raw = change(d => { d.cards = Array(n).fill(d.cards[0]); });
+  assert.equal(parse(raw).cards.length, n);
+}
+assert.equal(parse(change(d => {
+  d.theme = 'open';
+  d.cards = Array(6).fill(d.cards[0]);
+})).cards.length, 6);
+reject(change(d => {
+  d.cards = Array.from({length:12}, () => ({...d.cards[0], story:'🌙'.repeat(400), detail:'🌙'.repeat(180)}));
+}));
 assert.equal(text('🎵'.repeat(38), 38).length, 76);
 assert.throws(() => text('🎵'.repeat(39), 38));
 assert.throws(() => text('', 12));
@@ -138,7 +150,8 @@ for (const bad of [
 for (const update of [
   d => { d.theme = 'private-canary'; },
   d => { d.cards = []; },
-  d => { d.cards = Array(7).fill(d.cards[0]); },
+  d => { d.cards = Array(13).fill(d.cards[0]); },
+  d => { d.theme = 'open'; d.cards = Array(7).fill(d.cards[0]); },
   d => { d.cards[0].icon = 'private-canary'; },
   d => { d.cards[0].story = 'x'.repeat(401); },
   d => { d.quiz = Array(6).fill(d.quiz[0]); },

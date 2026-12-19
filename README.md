@@ -8,7 +8,7 @@ Let your AI surprise you with the parts of 2026 it can recall. See your year in 
 
 Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Official” refers to the subreddit. This community project is independent of OpenAI and Reddit.
 
-[Try the chat prompt](PROMPT.txt) · [Play the v4 demo](v4/README.md) · [See a sample card](v4/examples/stitches.png)
+[Read the full month-by-month prompt](v4/prompts/wrapped.txt) · [Try the shorter chat prompt](PROMPT.txt) · [Play the v4 demo](v4/README.md) · [See a sample card](v4/examples/stitches.png)
 
 ## Try it in chat
 
@@ -16,21 +16,25 @@ Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Of
 
 1. Read the short prompt and send it as written. Your AI leads with your year. There is no questionnaire.
 2. Check the dates and details in your cards. Correct anything that feels off. Buttons depend on the chat app. You can always answer in your own words.
-3. Keep the result private, or turn up to six moments into a story in your own voice. Check each line for identifying details before you post.
+3. Keep the result private, or choose moments to share in your own voice. Check each line for identifying details before you post.
 
 Both Wrapped prompts ask your AI to draw on **all the 2026 memories and chats it can access**. The private recap can include personal topics. Coverage varies. You can limit the scope in your message, correct a detail, or skip a quiz. No history export is needed.
 
 A prompt can guide the AI, but it cannot change your account’s memory, storage, or privacy settings. For a first try, use the fictional example below.
 
-## Simon Cards · v4.2 test edition
+## A closer look at your year · Simon Cards v4.3
+
+**[Read the full prompt](v4/prompts/wrapped.txt)** for a calendar, a card for each month your AI can place, and a private portrait before the quiz. The portrait follows choices across different situations and asks where a simpler explanation fits. Your AI should also tell you when it steered the conversation.
+
+If the available chats are mostly from December, the calendar will show that. A dated recollection can help fill an earlier month. A blank month means the AI lacks evidence for that month. You can say **“Find the missing months”** for another pass within the same limits.
 
 **[Try the two fictional demos](v4/README.md)** · [Two-minute test](v4/TESTING.md) · [Build your own prompt](v4/IDEAS.md)
 
 Download [the blank viewer](v4/Simon-Cards-v4.html) once and open it in a browser. Play a year of visible mending or visit *The Museum of Small Fixes*. Both demos work offline. You can play without sending us a single detail about yourself.
 
-For your own cards, copy a **plain-text prompt** into chat, then paste the AI’s labelled card text back into the viewer. The code stays on your device. Choose up to six highlights and edit the suggested stories. Preview a single picture or carousel, a post you can copy, and an optional silent reel. Each scene gets time for the words on screen. The [privacy guide](SECURITY.md) explains the limits.
+For your own cards, copy a **plain-text prompt** into chat, then paste the AI’s labelled card text back into the viewer. The code stays on your device. Choose up to twelve monthly highlights and edit the suggested stories. Preview a single picture or carousel, a post you can copy, and an optional silent reel. Each scene gets time for the words on screen. The [privacy guide](SECURITY.md) explains the limits.
 
-**Already played v4.1?** Open the new viewer. Send the [updated Wrapped prompt](v4/prompts/wrapped.txt) in the same chat with **“Update my Simon Cards”** to add the new captions and keep the quiz.
+**Already played an earlier version?** Send the [updated Wrapped prompt](v4/prompts/wrapped.txt) in the same chat with **“Do my year month by month”** for a fresh reading. Open the new viewer for more than six cards. The older **“Update my Simon Cards”** command only repackages the existing recap.
 
 ## A fictional year to try
 

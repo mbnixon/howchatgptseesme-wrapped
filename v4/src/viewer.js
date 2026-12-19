@@ -77,7 +77,7 @@
   }
   function start() {
     page('Community collection  /  01', 'Simon Cards');
-    info('See your year in cards, play a quiz with your AI’s guesses, and turn your highlights into pictures, a post, and a reel.');
+    info('See your year month by month, play a quiz with your AI’s guesses, and turn your highlights into pictures, a post, and a reel.');
     button('Play a fictional Wrapped  →', () => load(examples.stitches, 'demo'), 'go');
     button('Make my own cards', choose);
     button('I have my card text', paste, 'quiet');
@@ -116,7 +116,7 @@
     page(reflect ? 'Beyond the portrait' : 'Make your own  /  02',
       reflect ? 'Take it back to chat' : 'Read before you copy', reflect ? finish : choose);
     info(reflect ? 'Use this prompt in your original conversation. Keep any reflection and report there.' :
-      key === 'wrapped' ? 'Send this prompt as it is. Your AI will use the 2026 chats and memories it can access, including personal topics. No list of highlights needed.' :
+      key === 'wrapped' ? 'The long prompt asks for a monthly calendar and a private portrait from available 2026 chats and memories, including personal topics. No list of highlights needed.' :
       'Copy this text into chat and add the examples you want to use.');
     const box = field('textarea', 'Plain text for your AI', prompts[key]);
     box.readOnly = true;
@@ -126,7 +126,9 @@
       select.textContent = 'Use Copy on your device';
     });
     if (!reflect) {
-      info('Your AI will give you an overview and a private block of card text called JSON. Copy just the block. It includes the answers, so avoid reading ahead if you want a surprise.', 'small');
+      info(key === 'wrapped'
+        ? 'Keep the portrait in chat. Copy only the JSON after it. Ask “Make my Simon Cards” if the block didn’t fit. It contains the quiz answers.'
+        : 'Your AI will give you an overview and a private block of card text called JSON. Copy just the block. It includes the answers, so avoid reading ahead if you want a surprise.', 'small');
       button('Paste my card text  →', paste, 'go');
     } else button('Return to my cards', overview, 'go');
     info('This page cannot contact your AI. Your chat provider handles anything you send there.', 'safe');
@@ -157,11 +159,33 @@
     marked.clear();
     overview();
   }
+  function calendar() {
+    if (deck.theme !== 'wrapped-2026') return;
+    const months = 'January February March April May June July August September October November December'.split(' ');
+    const positions = new Map();
+    for (const [i,c] of deck.cards.entries()) {
+      const label = c.label.toLowerCase().replace(/(?:[ ·,]+2026)?(?:[ ·,]+so far)?$/, '').replace(/\.$/, '');
+      const n = months.findIndex(name => [name, name.slice(0,3)].some(v => v.toLowerCase() === label));
+      if (n < 0 || positions.has(n)) return;
+      positions.set(n,i);
+    }
+    element('h2', 'Jump to a month');
+    if (positions.size < 12) info('Dimmed months have no card in this collection.', 'small');
+    const grid = element('nav',null,'months');
+    grid.setAttribute('aria-label','Monthly cards');
+    months.forEach((name,n) => {
+      const i = positions.get(n);
+      const b = button(name.slice(0,3), () => { if (i !== undefined) card(i); }, '', grid);
+      b.disabled = i === undefined;
+      b.setAttribute('aria-label',name + (b.disabled ? ' · No card' : ' · ' + deck.cards[i].title));
+    });
+  }
   function overview() {
     const topic = deck.theme === 'wrapped-2026' ? 'Wrapped 2026' : 'Simon Cards';
     page((source === 'demo' ? 'Fictional demo  /  ' : 'Your cards  /  ') + topic, deck.title);
     info(deck.scope, 'small');
     info(deck.intro);
+    calendar();
     deck.cards.forEach((c,i) => tile(c, () => card(i), i));
     button('Explore the cards  →', () => card(0), 'go');
     if (deck.quiz.length) button('Play the quiz', () => quiz(0), 'quiet');
@@ -208,8 +232,13 @@
   }
   function finish() {
     page('Beyond the portrait', 'What would you keep?', overview);
-    info('Pick a moment to explore in chat, or take just the highlights with you.');
-    deck.cards.forEach(c => info(c.detail, 'note'));
+    info('Continue the conversation in your original chat, or take just the highlights with you.');
+    if (deck.cards.length <= 6) deck.cards.forEach(c => info(c.detail, 'note'));
+    else {
+      const notes = element('details');
+      element('summary', 'Look back through the months', '', notes);
+      deck.cards.forEach(c => element('p', c.label + ' · ' + c.detail, 'note', notes));
+    }
     button('Talk it through in chat', () => promptPage('reflect'));
     button('Choose highlights', selectHighlights, 'go');
     button('Keep it private', privateEnd, 'quiet');
@@ -224,7 +253,8 @@
   // captions reach the editor. The private deck is never sent to a painter.
   function selectHighlights() {
     page('Share card  /  01', 'Choose your moments', overview);
-    info('Pick up to six. Each gets a headline and room for a short story. You can edit every line before saving. Changing the selection resets your edits.');
+    info('Each highlight gets a headline and a short story. You can edit every line. Changing the selection resets your edits.');
+    if (deck.cards.length > 6) info('Choose all for the full collection, or pick a few months for a shorter reel.', 'small');
     const tiles = deck.cards.map((c,i) => tile(c, () => {
       if (marked.has(i)) marked.delete(i);
       else marked.add(i);

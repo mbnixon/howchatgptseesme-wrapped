@@ -1,10 +1,10 @@
-# Simon Cards · v4.2 test edition
+# Simon Cards · v4.3 test edition
 
 ![Simon taking a picture beneath a starry sky](../assets/simon-stars.webp)
 
 **Try the cards with a fictional year.** No account, AI, or personal details needed.
 
-1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.2**.
+1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.3**.
 2. Choose **Play a fictional Wrapped**. Three moments take you from a hole in some jeans to a constellation.
 3. Take the quiz. Then try **The Museum of Small Fixes** for a completely different collection.
 
@@ -34,20 +34,24 @@ The fictional demo includes three editable stories. Here they are on one card.
 
 Open **Make my own cards** in the viewer or read a prompt above. Send the Wrapped prompt to your AI as written. If you attach the text file, say **“Let’s try this.”** Your AI looks across all the 2026 conversations and memories available to it, including personal subjects. What it can recall depends on your account and chat settings. It can make a shorter recap if coverage is thin, or start with a game if it has no usable history. You can narrow the scope at any time. The other two prompts use the examples you supply.
 
-Your AI gives you an overview followed by a block of card text called **JSON**. Think of it as a set of labelled fields. The block may contain personal details. Keep it private. Use the copy button on that block, then **I have my card text** in the viewer. Paste from the first opening brace to the last closing brace. The answers are inside the block, so you can copy it without reading ahead.
+The full Wrapped prompt starts with January and checks each elapsed month separately. Its calendar marks what is supported, thin, missing, or still ahead. Each month with evidence gets a scene. The private **Beyond the prompt** portrait then compares decisions across settings, looks for exceptions, and examines the AI’s role. The viewer never needs that analysis. Say **“Talk it through”** for a conversation or **“Write the report”** for a finished private report.
+
+After the portrait, your AI prepares a block of card text called **JSON**. If the reply ends before the block, say **“Make my Simon Cards”**. Think of it as a set of labelled fields. The block may contain personal details. Keep it private. Use the copy button on that block, then **I have my card text** in the viewer. Paste from the first opening brace to the last closing brace. The answers are inside the block, so you can copy it without reading ahead.
 
 If a check fails, the viewer explains which part to fix. In the same chat, tell your AI what the message said and ask for a corrected block. Do not paste an entire chat, a report, a script, or an HTML page.
 
-### Already have a block from v4.1?
+**Jump to a month** opens any available month directly when the cards have distinct English month labels. Dimmed months have no card in this collection. You can always open a story from the illustrated list, including when you use other languages or theme labels.
 
-It still opens. To get new captions without replaying the year, send the [new prompt](prompts/wrapped.txt) to the original chat with **“Update my Simon Cards”**. Paste the new reply into **TEST · v4.2**. You can also write your own captions in the viewer. Older copies of the viewer will reject the new fields.
+### Used an earlier version?
+
+Older blocks still open. Send the [new prompt](prompts/wrapped.txt) in the original chat with **“Do my year month by month”** to rebuild the year. Use **“Find the missing months”** to recheck gaps. Both depend on what the AI can access. **“Update my Simon Cards”** keeps the current recap and only refreshes the card block. Look for **TEST · v4.3** in the downloaded viewer. Earlier copies accept at most six cards.
 
 ### From a private recap to a shareable story
 
-1. **Choose highlights** starts empty. Pick up to six, or tap **Choose all** to see the suggested title and closing for the full story. With a smaller selection, you get a neutral title and a blank closing so a discarded event stays out of those lines.
+1. **Choose highlights** starts empty. Pick up to twelve Wrapped months or six cards from another collection. Tap **Choose all** to see the suggested title and closing for the full story. With a smaller selection, you get a neutral title and a blank closing so a discarded event stays out of those lines.
 2. **Edit wording** lets you revise each label, headline, and story. A story fits up to 140 characters. Leave it empty if the headline says enough. Check the wording for details that should stay private.
-3. **Preview my card** shows one to three 4:5 pictures, depending on the number and length of the stories. Read the post below them. Tick the confirmation box to enable saving.
-4. **Save PNG** saves a picture. For a carousel, save each numbered picture in order. **Select post text** highlights the same wording for you to copy with your device. **Make reel** creates a silent vertical preview where supported. Longer captions stay on screen longer. Watch it before saving. MP4 or WebM availability varies by browser.
+3. **Preview my card** shows one to six 4:5 pictures, depending on the number and length of the stories. Read the post below them. Tick the confirmation box to enable saving.
+4. **Save PNG** saves a picture. For a carousel, save each numbered picture in order. **Select post text** highlights the same wording for you to copy with your device. **Make reel** creates a silent vertical preview where supported. Longer captions stay on screen longer. A full year can make a large video. Choose fewer months for a shorter reel. Watch it before saving. MP4 or WebM availability varies by browser.
 
 ### What stays private
 

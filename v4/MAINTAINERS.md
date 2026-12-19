@@ -10,19 +10,21 @@ For regular members there is [a short fictional test](TESTING.md). The checks on
 
 ## The Simon 1 data format
 
-The table gives the required fields. Two optional additions below support richer sharing in v4.2. Other fields are rejected. Input is one UTF-8 JSON object up to 24 KiB. Text is nonempty and single-line. Lengths count Unicode code points. Use ordinary wording without links or markup. The reader checks common URL patterns, controls, invisible formatting, duplicate keys, nesting, and value types. It may reject unusual punctuation or joined emoji. Never rely on a text filter to detect every private detail or instruction.
+The table gives the required fields. The two optional sharing fields introduced in v4.2 are unchanged. Other fields are rejected. Input is one UTF-8 JSON object up to 24 KiB. Text is nonempty and single-line. Lengths count Unicode code points. Use ordinary wording without links or markup. The reader checks common URL patterns, controls, invisible formatting, duplicate keys, nesting, and value types. It may reject unusual punctuation or joined emoji. Never rely on a text filter to detect every private detail or instruction.
 
 | Object | Required fields and limits |
 | --- | --- |
-| Deck | `format` = `simon-1`, `theme` = `wrapped-2026` or `open`, `title` 64, `scope` 80, `intro` 260, `cards` 1–6, `quiz` 0–5 |
+| Deck | `format` = `simon-1`, `theme` = `wrapped-2026` or `open`, `title` 64, `scope` 80, `intro` 260, `cards` 1–12 for Wrapped or 1–6 for open, `quiz` 0–5 |
 | Card | `label` 18, `title` 52, `icon` from the list below, `story` 400, `detail` 180 |
 | Quiz round | `kind` = `fact`, `prediction`, or `poll`, `question` 180, `options` 2–4 distinct lines of at most 78 each, `key` one-based integer or null for a poll, `reveal` 260 |
 
 Supported illustrations are `seat`, `record`, `door`, `plant`, `book`, `sun`, and `star`. There are no remote image fields, scripts, actions, passwords, or callback addresses. A quiz guess is already inside the JSON. It is a surprise in the viewer, visible to anyone who reads the data.
 
-The v4.2 prompts ask for a separate `caption` (140) on each card and one top-level `share` object with exactly `title` (52) and `closing` (88). Both additions may be absent in older data. An absent caption leaves a blank field. The viewer never copies a private story into that space. Update the viewer before using the new prompt.
+The card prompts ask for a separate `caption` (140) on each card and one top-level `share` object with exactly `title` (52) and `closing` (88). Both additions may be absent in older data. An absent caption leaves a blank field. The viewer never copies a private story into that space. Update the viewer before using the new prompt.
 
-The public preview takes **zero selected cards by default**. Users choose one to six cards and can edit each label (18), headline (52), and optional caption (140), the overall title (52), and an optional closing line (88). Deck-wide suggestions are used only with the entire set selected. Changing the selection resets edits. Only this edited selection, its icons, and the theme flag supply the pictures, post, and reel. The reflection and report have no fields.
+The public preview takes **zero selected cards by default**. Users choose up to twelve Wrapped cards or six open cards and can edit each label (18), headline (52), and optional caption (140), the overall title (52), and an optional closing line (88). Deck-wide suggestions are used only with the entire set selected. Changing the selection resets edits. Only this edited selection, its icons, and the theme flag supply the pictures, post, and reel. The reflection and report have no fields.
+
+The v4.3 viewer accepts the earlier card data. Older viewers reject decks with more than six cards. Gaps in the monthly record belong in the chat calendar. Never pad a deck to twelve. The full private portrait stays in the conversation.
 
 The painter fits two or three highlights per 1080 × 1350 image, with fewer on the last page if needed. More than 120 characters in a caption or 38 in a headline sets a two-highlight limit. The 1080 × 1920 reel allocates time based on each scene’s text length. Its exact duration is shown in the preview.
 
