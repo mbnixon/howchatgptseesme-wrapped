@@ -1,10 +1,10 @@
-# Simon Cards · v4 test edition
+# Simon Cards · v4.1 test edition
 
 ![Simon taking a picture beneath a starry sky](../assets/simon-stars.webp)
 
 **Try the cards with a fictional year.** No account, AI, or personal details needed.
 
-1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. Download the viewer only once.
+1. Open [Simon-Cards-v4.html](Simon-Cards-v4.html) on GitHub. Choose **Download raw file** (the down arrow), then open the saved file in a browser. The GitHub source view shows the code. If you have the earlier copy, download this revision and look for **TEST · v4.1**.
 2. Choose **Play a fictional Wrapped**. Three moments take you from a hole in some jeans to a constellation.
 3. Take the quiz. Then try **The Museum of Small Fixes** for a completely different collection.
 
@@ -24,13 +24,13 @@ Here is one possible export from the fictional year. The title and closing line 
 
 | Choose a prompt | What you add |
 | --- | --- |
-| [My 2026 Wrapped](prompts/wrapped.txt) | One or more moments from the year |
+| [My 2026 Wrapped](prompts/wrapped.txt) | Nothing. Your AI starts with what it can recall. |
 | [The Museum of Small Fixes](prompts/kitchen.txt) | A little annoyance in the kitchen and how you solved it |
 | [My own idea](prompts/open.txt) | A subject you love and one real example |
 
-Open **Make my own cards** in the viewer or read a prompt above. Copy the text into a chat. Add a few details you are happy to send to your AI. The prompts ask for only the examples you choose. You can explicitly invite specific remembered context. Your provider’s data and memory settings still apply.
+Open **Make my own cards** in the viewer or read a prompt above. Send the Wrapped prompt to your AI as written. If you attach the text file, say **“Let’s try this.”** Your AI looks across all the 2026 conversations and memories available to it, including personal subjects. What it can recall depends on your account and chat settings. It can make a shorter recap if coverage is thin, or start with a game if it has no usable history. You can narrow the scope at any time. The other two prompts use the examples you supply.
 
-Your AI gives you an overview followed by a block of card text called **JSON**. Think of it as a set of labelled fields. Use the copy button on that block, then **I have my card text** in the viewer. Paste from the first opening brace to the last closing brace. The answers are inside the block, so you can copy it without reading ahead.
+Your AI gives you an overview followed by a block of card text called **JSON**. Think of it as a set of labelled fields. The block may contain personal details. Keep it private. Use the copy button on that block, then **I have my card text** in the viewer. Paste from the first opening brace to the last closing brace. The answers are inside the block, so you can copy it without reading ahead.
 
 If a check fails, the viewer explains which part to fix. In the same chat, tell your AI what the message said and ask for a corrected block. Do not paste an entire chat, a report, a script, or an HTML page.
 

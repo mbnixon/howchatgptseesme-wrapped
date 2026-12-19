@@ -91,7 +91,7 @@
   }
   function choose() {
     page('Make your own  /  01', 'Choose a prompt', start);
-    info('Read the prompt here. Copy it into a chat and add only details you want the AI to use.');
+    info('Wrapped starts with the year your AI can recall. For a different collection, choose a topic below.');
     const list = [
       ['wrapped','2026','My year in cards','star'],
       ['kitchen','Everyday inventions','The Museum of Small Fixes','seat'],
@@ -116,7 +116,8 @@
     page(reflect ? 'Beyond the portrait' : 'Make your own  /  02',
       reflect ? 'Take it back to chat' : 'Read before you copy', reflect ? finish : choose);
     info(reflect ? 'Use this prompt in your original conversation. Keep any reflection and report there.' :
-      'Copy this text into chat. Add your chosen moments below it. Leave out identifying or sensitive details.');
+      key === 'wrapped' ? 'Send this prompt as it is. Your AI will use the 2026 chats and memories it can access, including personal topics. No list of highlights needed.' :
+      'Copy this text into chat and add the examples you want to use.');
     const box = field('textarea', 'Plain text for your AI', prompts[key]);
     box.readOnly = true;
     const select = button('Select prompt text', () => {
@@ -125,7 +126,7 @@
       select.textContent = 'Use Copy on your device';
     });
     if (!reflect) {
-      info('Your AI will give you an overview and a block of card text called JSON. Copy just the block. It includes the answers, so avoid reading ahead if you want a surprise.', 'small');
+      info('Your AI will give you an overview and a private block of card text called JSON. Copy just the block. It includes the answers, so avoid reading ahead if you want a surprise.', 'small');
       button('Paste my card text  →', paste, 'go');
     } else button('Return to my cards', overview, 'go');
     info('This page cannot contact your AI. Your chat provider handles anything you send there.', 'safe');

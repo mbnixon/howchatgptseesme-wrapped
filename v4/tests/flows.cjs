@@ -130,6 +130,12 @@ function demos() {
 
 function paste() {
   tap('Make my own cards');
+  tap(/My year in cards/);
+  has('No list of highlights needed');
+  assert.equal(field().value, read('prompts/wrapped.txt'));
+  assert.match(field().value, /Look across all of 2026/);
+  assert.doesNotMatch(field().value, /Use only moments I choose|My 2026 moments|ask for one and wait/);
+  tap('‹ Back');
   tap(/Try my own idea/);
   tap('Select prompt text');
   assert.ok(field().selected);

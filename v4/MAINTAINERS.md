@@ -24,7 +24,7 @@ The public preview takes **zero selected cards by default**. Users choose one to
 
 ## Before publishing
 
-1. Read the actual wording and diff. Keep the opt-in context boundary and check that no private example, credential, real chat, or hidden instruction slipped in. Keep the original asset files local to this repository.
+1. Read the actual wording and diff. State the context each prompt requests, keep publication opt-in, and check that no private example, credential, real chat, or hidden instruction slipped in. Keep the original asset files local to this repository.
 2. Inspect any new way to send data, connect to a service, write to the device, read the clipboard, save state, or render markup. The current design has no need for these except for an explicit image or video download. Keep user text out of script, styles, URLs, and commands.
 3. Start from a clean checkout. Use a current Python 3 and Node.js 20 or newer. Run these from the repository root. There are no packages to install.
 

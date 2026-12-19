@@ -4,7 +4,7 @@
 
 **What did you do in December that you were still asking how to do in March?**
 
-Give your AI a few moments from 2026. See your year in cards, take turns guessing, and decide what belongs on *This Is Me · 2026*. You can also put the quiz down and talk through one moment in **Beyond the portrait**.
+Let your AI surprise you with the parts of 2026 it can recall. See your year in cards, take turns guessing, and decide what belongs on *This Is Me · 2026*. You can also put the quiz down and talk through one moment in **Beyond the portrait**.
 
 Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Official” refers to the subreddit. This community project is independent of OpenAI and Reddit.
 
@@ -14,15 +14,15 @@ Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Of
 
 **[Read and copy the plain-text prompt](PROMPT.txt)** · No install, account connection, code, or file upload required.
 
-1. Read the short prompt. Copy it into a new chat and add a few ordinary moments at the end. One is enough.
+1. Read the short prompt and send it as written. Your AI leads with your year. There is no questionnaire.
 2. Check the dates and details in your cards. Correct anything that feels off. Buttons depend on the chat app. You can always answer in your own words.
 3. Keep the result private, or choose the lines you want on a share card. Check them for identifying details before you post.
 
-The prompt asks for only the moments you choose. If you want a wider view, add **“You can also use relevant 2026 chats you already remember. Tell me what you could actually draw on.”** Coverage varies. No complete chat export is needed.
+Both Wrapped prompts ask your AI to draw on **all the 2026 memories and chats it can access**. The private recap can include personal topics. Coverage varies. You can limit the scope in your message, correct a detail, or skip a quiz. No history export is needed.
 
 A prompt can guide the AI, but it cannot change your account’s memory, storage, or privacy settings. For a first try, use the fictional example below.
 
-## Simon Cards · v4 test edition
+## Simon Cards · v4.1 test edition
 
 **[Try the two fictional demos](v4/README.md)** · [Two-minute test](v4/TESTING.md) · [Build your own prompt](v4/IDEAS.md)
 
@@ -32,7 +32,7 @@ For your own cards, copy a **plain-text prompt** into chat, then paste the AI’
 
 ## A fictional year to try
 
-Add these three lines to the prompt.
+For a fictional test, add **“Use only the three fictional moments below. Leave out my memories and past chats.”** Then include these lines.
 
 > **March** · I asked how to patch a hole in my jeans.  
 > **July** · I stitched a tiny yellow moon over a coffee stain.  
