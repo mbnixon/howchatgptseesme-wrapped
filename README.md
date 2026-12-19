@@ -10,6 +10,8 @@ Made for [r/howChatGPTseesme](https://www.reddit.com/r/howChatGPTseesme/). “Of
 
 ## Get Wrapped v4.3
 
+For the best experience, we recommend **GPT-6.2 Sol High**. You can also try the prompt with another model.
+
 **[Open the community download page](https://companioncommons.org/howchatgptseesme/)** · [Check the files](SHA256SUMS) · [Privacy guide](SECURITY.md)
 
 1. Download [Wrapped-2026-Prompt-v4.3.txt](v4/Wrapped-2026-Prompt-v4.3.txt). Attach only this text file to a new ChatGPT chat and say **“Let’s try this!”**

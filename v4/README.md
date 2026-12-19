@@ -28,6 +28,8 @@ The fictional demo includes three editable stories. Here they are on one card.
 
 ## Make your own
 
+For the best experience, we recommend **GPT-6.2 Sol High**. You can also try the prompt with another model.
+
 **Only the readable prompt goes into the chat. Keep the viewer on your device.**
 
 | Choose a prompt | What you add |

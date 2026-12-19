@@ -1,6 +1,7 @@
 """Bundle the fixed source, public prompts and fictional demos. No network, install, or personal inputs."""
 import argparse
 import base64
+import codecs
 import hashlib
 import json
 from pathlib import Path
@@ -53,7 +54,8 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     result = bundle()
-    prompt = (ROOT / 'prompts/wrapped.txt').read_bytes()
+    # Direct .txt responses on the community site can lack a charset.
+    prompt = codecs.BOM_UTF8 + (ROOT / 'prompts/wrapped.txt').read_bytes()
     if f'Simon Cards · {VERSION} ·'.encode() not in prompt or f'<span class="badge">v{VERSION}</span>'.encode() not in result:
         raise SystemExit('The prompt, viewer and download version must match.')
     for dest, body in [(DEST, result), (PROMPT, prompt), (ROOT / 'Simon-Cards-v4.html', result)]:
