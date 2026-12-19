@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEST = ROOT / 'Simon-Cards-v4.html'
+VERSION = '4.3'
+DEST = ROOT / f'Simon-Cards-v{VERSION}.html'
+PROMPT = ROOT / f'Wrapped-2026-Prompt-v{VERSION}.txt'
 
 
 def b64(data):
@@ -51,9 +53,13 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     result = bundle()
-    if args.check:
-        if DEST.read_bytes() != result:
-            raise SystemExit('The bundle differs from its inputs.')
-    else:
-        DEST.write_bytes(result)
-    print(hashlib.sha256(result).hexdigest(), DEST.name)
+    prompt = (ROOT / 'prompts/wrapped.txt').read_bytes()
+    if f'Simon Cards · {VERSION} ·'.encode() not in prompt or f'TEST · v{VERSION}'.encode() not in result:
+        raise SystemExit('The prompt, viewer and download version must match.')
+    for dest, body in [(DEST, result), (PROMPT, prompt), (ROOT / 'Simon-Cards-v4.html', result)]:
+        if args.check:
+            if dest.read_bytes() != body:
+                raise SystemExit(f'{dest.name} differs from its inputs.')
+        else:
+            dest.write_bytes(body)
+        print(hashlib.sha256(body).hexdigest(), dest.name)

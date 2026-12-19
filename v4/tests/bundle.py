@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-FILE = ROOT / 'Simon-Cards-v4.html'
+FILE = ROOT / 'Simon-Cards-v4.3.html'
 subprocess.run([sys.executable, str(ROOT / 'build.py'), '--check'], check=True)
 html = FILE.read_text(encoding='utf-8')
 assert FILE.stat().st_size < 128 * 1024

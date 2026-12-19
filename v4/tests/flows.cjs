@@ -71,9 +71,9 @@ ctx.window = ctx;
 
 // Only the repository's own fixed bundle is loaded here. All synthetic inputs
 // are passed through the visible paste box after the viewer has started.
-const scripts = [...read('Simon-Cards-v4.html').matchAll(/<script>([\s\S]*?)<\/script>/g)];
+const scripts = [...read('Simon-Cards-v4.3.html').matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1);
-vm.runInContext(scripts[0][1], ctx, {timeout:3000, filename:'Simon-Cards-v4.html'});
+vm.runInContext(scripts[0][1], ctx, {timeout:3000, filename:'Simon-Cards-v4.3.html'});
 ctx.paintIcon = () => {};
 const pages = [], durations = [];
 ctx.paint = ({canvas}, data, time, page) => {
